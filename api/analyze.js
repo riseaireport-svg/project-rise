@@ -109,7 +109,14 @@ module.exports = async function handler(req, res) {
       classifiedTasks: scores.tk.map((t) => t.name + ' -> ' + t.lv)
     };
 
-    const apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/' + MODEL + ':generateContent';
+    const apiUrl = [
+      'https:',
+      '',
+      'generativelanguage.googleapis.com',
+      'v1beta',
+      'models',
+      MODEL + ':generateContent'
+    ].join('/');
 
     const response = await fetch(apiUrl, {
       method: 'POST',
