@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;box-sizing:border-box;--bg:#0a0a0c;--card:#141417;--card2:#1b1b20;--line:#2a2a30;--tx:#f4f4f6;--mu:#8d8d96;--gold:#e5b869;--em:#34d399;--co:#f87171;--sky:#9fd6ff;--in:#0a0a0c;--sub:#0f0f12;--line2:#232328;--cg1:#18181c;--cg2:#121215;--hdr:rgba(10,10,12,.85);--bt1:#f5f5f7;--bt2:#d6d6de;--btx:#0a0a0c;--bts:#85858e;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;box-sizing:border-box;--bg:#0a0a0c;--card:#141417;--card2:#1b1b20;--line:#2a2a30;--tx:#f4f4f6;--mu:#8d8d96;--gold:#e5b869;--em:#34d399;--co:#f87171;--sky:#9fd6ff;--vio:#a78bfa;--in:#0a0a0c;--sub:#0f0f12;--line2:#232328;--cg1:#18181c;--cg2:#121215;--hdr:rgba(10,10,12,.85);--bt1:#f5f5f7;--bt2:#d6d6de;--btx:#0a0a0c;--bts:#85858e;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*:before,*:after{box-sizing:inherit}
-[data-t=midnight]{--bg:#0a1020;--card:#111a2e;--card2:#18233b;--line:#25324f;--line2:#1f2b45;--in:#080d19;--sub:#0d1527;--cg1:#142038;--cg2:#0f182c;--hdr:rgba(10,16,32,.85);--tx:#eef2fb;--mu:#8e9bb8;--gold:#f0b95a;--em:#4ade80;--co:#fb7185;--sky:#8ccfff}
-[data-t=paper]{color-scheme:light;--bg:#f3f4f7;--card:#fff;--card2:#eceef3;--line:#d9dce5;--line2:#e3e6ed;--in:#fff;--sub:#f7f8fb;--cg1:#fff;--cg2:#fafbfd;--hdr:rgba(243,244,247,.88);--tx:#14151a;--mu:#656b7a;--gold:#b7791f;--em:#0f9d6b;--co:#dc3f3f;--sky:#1f6fa8;--bt1:#1a1b21;--bt2:#0f1014;--btx:#fff;--bts:#000}
+[data-t=midnight]{--bg:#0a1020;--card:#111a2e;--card2:#18233b;--line:#25324f;--line2:#1f2b45;--in:#080d19;--sub:#0d1527;--cg1:#142038;--cg2:#0f182c;--hdr:rgba(10,16,32,.85);--tx:#eef2fb;--mu:#8e9bb8;--gold:#f0b95a;--em:#4ade80;--co:#fb7185;--sky:#8ccfff;--vio:#c4b5fd}
+[data-t=paper]{color-scheme:light;--bg:#f3f4f7;--card:#fff;--card2:#eceef3;--line:#d9dce5;--line2:#e3e6ed;--in:#fff;--sub:#f7f8fb;--cg1:#fff;--cg2:#fafbfd;--hdr:rgba(243,244,247,.88);--tx:#14151a;--mu:#656b7a;--gold:#b7791f;--em:#0f9d6b;--co:#dc3f3f;--sky:#1f6fa8;--vio:#6d28d9;--bt1:#1a1b21;--bt2:#0f1014;--btx:#fff;--bts:#000}
 [data-t=paper] .card{box-shadow:0 18px 30px -22px rgba(20,21,26,.35)}[data-t=paper] .btn2{box-shadow:0 3px 0 #c9ccd6}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
@@ -58,6 +58,17 @@ input:focus,textarea:focus{border-color:var(--gold);outline:0}
 label.l{font-size:12px;font-weight:700;color:var(--mu);display:block;margin-bottom:6px}
 .err{display:none;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.45);color:var(--co);border-radius:12px;padding:10px 14px;font-size:13px}
 .err.on{display:block}
+/* Color-coded Screen 2 groups */
+.grp{background:color-mix(in srgb,var(--gc) 6%,var(--card));border:1px solid color-mix(in srgb,var(--gc) 26%,var(--line));border-left:4px solid var(--gc);border-radius:16px;padding:14px}
+.grp label.l{color:var(--gc)}
+.g-role{--gc:var(--sky)}
+.g-skills{--gc:var(--vio)}
+.g-tasks{--gc:var(--gold)}
+.g-acc{--gc:var(--em)}
+.g-skills .sub{background:var(--in);border-color:color-mix(in srgb,var(--vio) 22%,var(--line))}
+.g-skills .pill{background:color-mix(in srgb,var(--vio) 12%,var(--card));border-color:color-mix(in srgb,var(--vio) 32%,var(--line))}
+.g-tasks .task{border-color:color-mix(in srgb,var(--gold) 28%,var(--line))}
+.g-acc .tog:has(input:checked){background:color-mix(in srgb,var(--em) 12%,var(--card));border-color:var(--em)}
 /* Why RePlace callout */
 .diff{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--sky);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:13.5px}
 .diff b{color:var(--tx)}
@@ -197,7 +208,7 @@ html,body{height:100%;overflow:hidden}
 <header><div class="in">
   <div class="logo"><i>RP</i>RePlace</div>
   <div style="display:flex;gap:16px;align-items:center">
-    <button class="lnk" onclick="openA('cmp')">Why not ChatGPT?</button>
+    <button class="lnk" onclick="openA('cmp')">Why not a frontier LLM?</button>
     <button class="lnk" onclick="openA()">About us</button>
     <button class="lnk" onclick="openA('con')">Reach us</button>
     <div class="sw" id="sw"></div>
@@ -211,8 +222,8 @@ html,body{height:100%;overflow:hidden}
   <div class="duo"><div class="botslot" id="b1" data-m="happy" title="Poke Maya"></div><div class="say" id="say1"></div></div>
   <h1>Will AI replace your role, or <span class="vs">multiply it?</span></h1>
   <div class="diff">
-    Generic AI guesses from your job title. <b>RePlace scores your actual tasks</b> using verified labor datasets.<br>
-    <button class="lnk" onclick="openA('cmp')">Why not ChatGPT? See the comparison</button>
+    A frontier LLM guesses from your job title. <b>RePlace scores your actual tasks</b> using verified labor datasets.<br>
+    <button class="lnk" onclick="openA('cmp')">Why not a frontier LLM? See the comparison</button>
   </div>
   <p class="mu" style="margin:0 0 18px;max-width:52ch">Jobs aren't replaced whole, tasks are. See where your own work lands in 2028 and 2031.</p>
   <div class="mu sm" style="margin-bottom:10px">Where work is heading. Tap a number for the source.</div>
@@ -253,21 +264,21 @@ html,body{height:100%;overflow:hidden}
   <h2 style="font-size:30px;font-weight:800;margin-bottom:6px">Did Maya get you right?</h2>
   <p class="mu" style="margin:0 0 18px">Verify your tasks before the deterministic scoring engine runs.</p>
   <div class="card" style="display:grid;gap:20px">
-    <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <div class="grp g-role" style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
       <div><label class="l">Current role</label><input type="text" id="vRole" oninput="gate()"></div>
       <div><label class="l">Industry</label><input type="text" id="vInd" oninput="gate()"></div>
     </div>
-    <div>
+    <div class="grp g-skills">
       <label class="l" style="display:flex;justify-content:space-between">Core skills <span id="skN"></span></label>
       <div id="skills" class="sub" style="display:flex;flex-wrap:wrap;gap:8px;padding:12px;min-height:54px"></div>
       <div style="display:flex;gap:8px;margin-top:8px"><input type="text" id="newSk" placeholder="Add a skill Maya missed" onkeydown="if(event.key==='Enter')addSk()"><button class="btn2" onclick="addSk()">Add</button></div>
     </div>
-    <div>
+    <div class="grp g-tasks">
       <label class="l" style="display:flex;justify-content:space-between">What you do each week <span id="tkN"></span></label>
       <div id="tasks"></div>
       <div style="display:flex;gap:8px"><input type="text" id="newTk" placeholder="Add another weekly task" onkeydown="if(event.key==='Enter')addTk()"><button class="btn2" onclick="addTk()">Add</button></div>
     </div>
-    <div>
+    <div class="grp g-acc">
       <label class="l">Human-accountability guardrails (optional)</label>
       <div class="togs">
         <label class="tog"><input type="checkbox" id="accBudget" onchange="syncAcc()"><span><b>Budget or strategy sign-off</b><br><span class="mu sm">You own P&L, pricing, hiring, or final executive trade-offs.</span></span></label>
@@ -342,12 +353,12 @@ html,body{height:100%;overflow:hidden}
   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)"><button class="btn2" onclick="navD(-1)">Prev</button><div class="dots" id="dots"></div><button class="btn2" onclick="navD(1)">Next</button></div>
 </div></div>
 
-<!-- ABOUT / WHY NOT CHATGPT MODAL -->
+<!-- ABOUT / WHY NOT A FRONTIER LLM MODAL -->
 <div class="back" id="about" onclick="closeA()"><div class="sheet ab" onclick="event.stopPropagation()">
   <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><h3 style="font-size:26px;font-weight:800">About Project RePlace</h3><button class="btn2" style="border-radius:50%;width:34px;height:34px;padding:0" aria-label="Close" onclick="closeA()">✕</button></div>
-  <h4 id="aCmp">Why not just paste your resume into ChatGPT?</h4>
+  <h4 id="aCmp">Why not just paste your resume into a frontier LLM?</h4>
   <table class="cmp">
-    <thead><tr><th>What matters</th><th>Generic chatbot</th><th>Project RePlace</th></tr></thead>
+    <thead><tr><th>What matters</th><th>Frontier LLM prompt</th><th>Project RePlace</th></tr></thead>
     <tbody>
       <tr><td><b>Scoring basis</b></td><td>Title-based guessing from memory</td><td>Task-level evidence (O*NET, ESCO, Eloundou / AIOE)</td></tr>
       <tr><td><b>Consistency</b></td><td>Drifts every time you run it</td><td>Deterministic backend math—zero hallucinated scores</td></tr>
@@ -684,29 +695,30 @@ addEventListener('pointermove',e=>document.querySelectorAll('.botslot').forEach(
 
 /* universal browser PDF download */
 function dl(){
-  if(!window.jspdf||!cache)return;
+  if(!window.jspdf||!cache){alert('PDF library is still loading. Please try again in a second.');return;}
   const b=$('dlBtn');b.disabled=true;b.textContent='Building your PDF...';
   try{
     const{jsPDF}=window.jspdf,doc=new jsPDF({unit:'pt',format:'a4'}),M=44,W=507,c=cache;let y=0;
-    const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+    const rgb=h=>{let s=String(h||'#1a1a1f').replace('#','');if(s.length===3)s=s.split('').map(x=>x+x).join('');return[0,2,4].map(i=>parseInt(s.slice(i,i+2),16)||0)};
+    const clean=t=>String(t||'').replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u2192/g,'->');
     const need=h=>{if(y+h>800){doc.addPage();y=M}};
-    const T=(t,sz,col,bold,gap)=>{doc.setFont('helvetica',bold?'bold':'normal').setFontSize(sz).setTextColor(...rgb(col||'#1a1a1f'));const L=doc.splitTextToSize(String(t),W);need(L.length*sz*1.25);doc.text(L,M,y+sz);y+=L.length*sz*1.25+(gap??6)};
+    const T=(t,sz,col,bold,gap)=>{doc.setFont('helvetica',bold?'bold':'normal').setFontSize(sz).setTextColor(...rgb(col||'#1a1a1f'));const L=doc.splitTextToSize(clean(t),W);need(L.length*sz*1.25);doc.text(L,M,y+sz);y+=L.length*sz*1.25+(gap??6)};
     doc.setFillColor(10,10,12);doc.rect(0,0,595,120,'F');
     doc.setTextColor(229,184,105).setFont('helvetica','bold').setFontSize(10).text('PROJECT REPLACE  |  CAREER RESILIENCE REPORT',M,40);
-    doc.setTextColor(255,255,255).setFontSize(24).text(String(c.role||''),M,74);
-    doc.setTextColor(160,160,170).setFont('helvetica','normal').setFontSize(11).text((c.ind||'')+'  |  '+new Date().toLocaleDateString(),M,96);
-    y=148;T('Future-proof score: '+c.sc+' / 100  ('+c.tier+')',16,'#1a1a1f',1,8);T(c.verdict,11,'#444',0,14);
-    let x=M;[[c.pA,'#f87171'],[c.pG,'#e5b869'],[c.pH,'#34d399']].forEach(([p,col])=>{const w=W*p/100;doc.setFillColor(...rgb(col));doc.rect(x,y,Math.max(0,w-2),12,'F');x+=w});y+=30;
+    doc.setTextColor(255,255,255).setFontSize(22).text(doc.splitTextToSize(clean(c.role||'Career Report'),W)[0],M,74);
+    doc.setTextColor(160,160,170).setFont('helvetica','normal').setFontSize(11).text(clean((c.ind||'')+'  |  '+new Date().toLocaleDateString()),M,96);
+    y=148;T('Future-proof score: '+c.sc+' / 100  ('+c.tier+')',16,'#1a1a1f',1,8);T(c.verdict||'',11,'#444444',0,14);
+    let x=M;[[c.pA,'#f87171'],[c.pG,'#e5b869'],[c.pH,'#34d399']].forEach(([p,col])=>{const w=W*(Number(p)||0)/100;doc.setFillColor(...rgb(col));doc.rect(x,y,Math.max(0,w-2),12,'F');x+=w});y+=30;
     T(c.pA+'% automates   |   '+c.pG+'% AI speeds up   |   '+c.pH+'% stays human',11,'#1a1a1f',1,20);
     const H=t=>{need(70);y+=6;T(t,14,'#b7791f',1,8)};
-    H('Your work, sorted');c.sk.forEach(k=>{T(k.name+'  -  '+k.lv,11,'#1a1a1f',1,1);T(k.n,10,'#666',0,8)});
-    H('By 2028 (2 Years): '+c.h2.t+' ('+c.h2.e+')');T('Shift: '+c.h2.from+' -> '+c.h2.to,10,'#1f6fa8',1,6);(c.h2.b||[]).forEach(x=>T('- '+x,11,'#333',0,4));
-    H('By 2031 (5 Years): '+c.h5.t+' ('+c.h5.e+')');T('Shift: '+c.h5.from+' -> '+c.h5.to,10,'#0f9d6b',1,6);(c.h5.b||[]).forEach(x=>T('- '+x,11,'#333',0,4));
-    H('Your 3 high-impact moves');(c.acts||[]).forEach((a,i)=>{T((committed.has(i)?'[x] ':'[ ] ')+a.t+'  ('+a.g+')',11,'#1a1a1f',1,1);T(a.s,10,'#666',0,8)});
-    y+=10;T('Generated by Project RePlace. Nothing you entered was stored. Scores are deterministic estimates, not predictions.',9,'#888');
+    H('Your work, sorted');(c.sk||[]).forEach(k=>{T((k.name||'')+'  -  '+(k.lv||''),11,'#1a1a1f',1,1);T(k.n||'',10,'#666666',0,8)});
+    const h2=c.h2||{};H('By 2028 (2 Years): '+(h2.t||'')+(h2.e?' ('+h2.e+')':''));if(h2.from||h2.to)T('Shift: '+(h2.from||'')+' -> '+(h2.to||''),10,'#1f6fa8',1,6);(h2.b||[]).forEach(x=>T('- '+x,11,'#333333',0,4));
+    const h5=c.h5||{};H('By 2031 (5 Years): '+(h5.t||'')+(h5.e?' ('+h5.e+')':''));if(h5.from||h5.to)T('Shift: '+(h5.from||'')+' -> '+(h5.to||''),10,'#0f9d6b',1,6);(h5.b||[]).forEach(x=>T('- '+x,11,'#333333',0,4));
+    H('Your 3 high-impact moves');(c.acts||[]).forEach((a,i)=>{T((committed.has(i)?'[x] ':'[ ] ')+(a.t||'')+'  ('+(a.g||'')+')',11,'#1a1a1f',1,1);T(a.s||'',10,'#666666',0,8)});
+    y+=10;T('Generated by Project RePlace. Nothing you entered was stored. Scores are deterministic estimates, not predictions.',9,'#888888');
     doc.save('RePlace-career-report.pdf');
     b.textContent='Download again';
-  }catch(e){b.textContent='Could not save PDF. Try again'}
+  }catch(e){console.error('PDF error:',e);b.textContent='Could not save PDF. Try again'}
   b.disabled=false;
 }
 
@@ -716,7 +728,7 @@ $('stats').innerHTML=[NEWS[0],NEWS[2]].map(stat).join('');
 function reality(){const f=NEWS[Math.floor(Math.random()*NEWS.length)],[nm,u]=SRC[f.s];$('reality').innerHTML=`<div class="stat" style="margin-top:14px;flex-direction:row;align-items:center;gap:16px"><div class="dsp sn" style="min-width:96px">${f.pre||''}${f.n}${f.suf}</div><div><p>${f.t}</p><a href="${u}" target="_blank" rel="noopener" style="border:0;padding:0">Reality check: ${nm} ↗</a></div></div>`}
 function openA(sec){$('about').classList.add('on');document.body.style.overflow='hidden';if(sec==='con')$('aCon').scrollIntoView({block:'center'});if(sec==='cmp')$('aCmp').scrollIntoView({block:'start'})}
 function closeA(){$('about').classList.remove('on');document.body.style.overflow=''}
-addEventListener('keydown',e=>{if(e.key==='Escape')closeA()});
+addEventListener('keydown',e=>{if(!$('about').classList.contains('on'))return;if(e.key==='Escape')closeA()});
 go(1);
 </script>
 </body>
