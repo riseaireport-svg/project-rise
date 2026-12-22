@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 
 function cleanJson(text) {
   return JSON.parse(
