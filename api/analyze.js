@@ -72,7 +72,7 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY_RISE;
   if (!apiKey) {
     return res.status(500).json({ error: 'GEMINI_API_KEY is not set in Vercel.' });
   }
@@ -105,28 +105,27 @@ module.exports = async function handler(req, res) {
         augmentedPercent: scores.pG,
         humanAnchoredPercent: scores.pH
       },
-      classifiedSkills: scores.sk.map((s) => `${s.name} -> ${s.lv}`),
-      classifiedTasks: scores.tk.map((t) => `${t.name} -> ${t.lv}`)
+      classifiedSkills: scores.sk.map((s) => s.name + ' -> ' + s.lv),
+      classifiedTasks: scores.tk.map((t) => t.name + ' -> ' + t.lv)
     };
 
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey
-        },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemPrompt }] },
-          contents: [{ role: 'user', parts: [{ text: JSON.stringify(userPayload) }] }],
-          generationConfig: {
-            temperature: 0.35,
-            responseMimeType: 'application/json'
-          }
-        })
-      }
-    );
+    const apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/' + MODEL + ':generateContent';
+
+    const response = await fetch(apiUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
+      },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: [{ role: 'user', parts: [{ text: JSON.stringify(userPayload) }] }],
+        generationConfig: {
+          temperature: 0.35,
+          responseMimeType: 'application/json'
+        }
+      })
+    });
 
     const data = await response.json();
     if (!response.ok) {
