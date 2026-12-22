@@ -1,7 +1,12 @@
 const fs = require('fs');
 const path = require('path');
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const MODELS = Array.from(new Set([
+  process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+  'gemini-3.8-flash',
+  'gemini-3.1-flash-lite',
+  'gemini-4-hydrogen'
+]));
 
 function cleanJson(text) {
   return JSON.parse(
@@ -11,6 +16,60 @@ function cleanJson(text) {
       .replace(/```$/i, '')
       .trim()
   );
+}
+
+async function callGeminiWithFallback(apiKey, systemPrompt, userText) {
+  let lastError = 'All AI models are currently busy. Please try again in a moment.';
+
+  for (const model of MODELS) {
+    const apiUrl = [
+      'https:',
+      '',
+      'generativelanguage.googleapis.com',
+      'v1beta',
+      'models',
+      model + ':generateContent'
+    ].join('/');
+
+    try {
+      const response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: 'user', parts: [{ text: userText }] }],
+          generationConfig: {
+            responseMimeType: 'application/json'
+          }
+        })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (raw) {
+          return { parsed: cleanJson(raw), modelUsed: model };
+        }
+        lastError = 'Empty response from ' + model;
+        continue;
+      }
+
+      lastError = data?.error?.message || ('API error ' + response.status + ' on ' + model);
+
+      // Stop immediately only if the API key itself is invalid
+      if (response.status === 401 || response.status === 403) {
+        break;
+      }
+    } catch (err) {
+      lastError = err.message;
+    }
+  }
+
+  throw new Error(lastError);
 }
 
 module.exports = async function handler(req, res) {
@@ -36,38 +95,11 @@ module.exports = async function handler(req, res) {
       'utf8'
     );
 
-    const apiUrl = [
-      'https:',
-      '',
-      'generativelanguage.googleapis.com',
-      'v1beta',
-      'models',
-      MODEL + ':generateContent'
-    ].join('/');
-
-    const response = await fetch(apiUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey
-      },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        contents: [{ role: 'user', parts: [{ text: 'RESUME TEXT:\n' + resumeText }] }],
-        generationConfig: {
-          temperature: 0.2,
-          responseMimeType: 'application/json'
-        }
-      })
-    });
-
-    const data = await response.json();
-    if (!response.ok) {
-      return res.status(502).json({ error: data?.error?.message || 'Gemini API error' });
-    }
-
-    const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    const parsed = cleanJson(raw);
+    const { parsed, modelUsed } = await callGeminiWithFallback(
+      apiKey,
+      systemPrompt,
+      'RESUME TEXT:\n' + resumeText
+    );
 
     return res.status(200).json({
       role: String(parsed.role || '').trim(),
@@ -77,9 +109,10 @@ module.exports = async function handler(req, res) {
       accountability: {
         budgetSignOff: Boolean(parsed.accountability?.budgetSignOff),
         legalOrClientLiability: Boolean(parsed.accountability?.legalOrClientLiability)
-      }
+      },
+      modelUsed
     });
   } catch (err) {
-    return res.status(500).json({ error: 'Could not extract profile: ' + err.message });
+    return res.status(502).json({ error: 'Could not extract profile: ' + err.message });
   }
 };
