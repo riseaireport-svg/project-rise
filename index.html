@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RePlace: will AI replace your role or multiply it?</title>
-<meta name="claude:search" content="Interactive career-resilience tool. Upload or paste a resume, verify what a small AI model extracted, watch it scan your tasks, then explore a tile report on automation risk, 2028 and 2031 role shifts and three upskilling moves. Dark, animated, with a robot mascot named Maya.">
+<meta name="description" content="Interactive career-resilience tool. Upload or paste a resume, verify extracted tasks, and explore a deterministic task-level report on automation risk, 2028 and 2031 role shifts, and three upskilling moves.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -37,18 +37,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
 .stat .sn{font-size:42px;font-weight:800;color:var(--sky);line-height:1}.stat p{margin:0;font-size:15px;flex:1}
 .stat a{font-size:12px;color:var(--sky);text-decoration:none;border-top:1px solid var(--line);padding-top:8px}.stat a:hover{color:var(--tx)}
-.feed{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.feed .stat{min-width:232px;scroll-snap-align:start}
 header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
 header .in{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .logo{font-weight:800;font-size:17px;display:flex;align-items:center;gap:8px}
 .logo i{width:26px;height:26px;border-radius:8px;background:var(--sky);color:#111;font:800 12px/26px 'Bricolage Grotesque';text-align:center;font-style:normal}
-.steps{display:flex;gap:6px}
-.steps button{background:none;border:0;padding:4px 2px;color:var(--mu);font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px}
-.steps b{width:20px;height:20px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:11px;transition:.3s}
-.steps .on{color:var(--tx)}.steps .on b{background:var(--gold);border-color:var(--gold);color:#111}
-.steps .done b{background:rgba(52,211,153,.15);border-color:var(--em);color:var(--em)}
-.steps span{display:none}.steps .on span{display:inline}
-@media(min-width:560px){.steps span{display:inline}}
 .scr{display:none;padding-top:26px}.scr.on{display:block;animation:in .5s cubic-bezier(.16,1,.3,1)}
 @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .card{background:linear-gradient(165deg,var(--cg1),var(--cg2));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 40px -20px #000,inset 0 1px 0 rgba(255,255,255,.05)}
@@ -56,7 +48,7 @@ header .in{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;justify
 .mu{color:var(--mu)}.sm{font-size:12px}
 .btn{border:0;border-radius:14px;padding:15px 22px;font-weight:700;background:linear-gradient(var(--bt1),var(--bt2));color:var(--btx);box-shadow:0 4px 0 var(--bts);transition:.12s;width:100%}
 .btn:hover:not(:disabled){transform:translateY(-1px)}.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--bts)}
-.btn:disabled{opacity:.3;cursor:not-allowed;box-shadow:none}
+.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
 .btn2{background:var(--card2);border:1px solid #33333a;border-radius:12px;padding:10px 16px;font-weight:500;font-size:13px;box-shadow:0 3px 0 #060607}
 .btn2:hover{border-color:#4a4a54}.btn2:active{transform:translateY(2px);box-shadow:none}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;transition:.2s}
@@ -64,9 +56,32 @@ header .in{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;justify
 input[type=text],textarea{width:100%;background:var(--in);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--tx);font:inherit;font-size:14px}
 input:focus,textarea:focus{border-color:var(--gold);outline:0}
 label.l{font-size:12px;font-weight:700;color:var(--mu);display:block;margin-bottom:6px}
+.err{display:none;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.45);color:var(--co);border-radius:12px;padding:10px 14px;font-size:13px}
+.err.on{display:block}
+/* Why RePlace callout */
+.diff{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--sky);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:13.5px}
+.diff b{color:var(--tx)}
+.diff button{margin-top:6px;display:inline-block;color:var(--sky)}
+/* Comparison table */
+.cmp{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+.cmp th,.cmp td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu)}
+.cmp td:nth-child(2){color:var(--mu)}
+.cmp td:nth-child(3){color:var(--tx);font-weight:500}
+/* From -> To card in drawer */
+.ft{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:14px;margin-top:14px;background:var(--sub);border:1px solid var(--line2);border-radius:14px}
+.ft .fl{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin-bottom:3px}
+.ft .fv{font-size:13px;font-weight:600;line-height:1.35}
+.ft .ar{font-size:18px;font-weight:800;color:var(--gold)}
+@media(max-width:460px){.ft{grid-template-columns:1fr}.ft .ar{transform:rotate(90deg);justify-self:center}}
+/* Accountability toggles */
+.togs{display:grid;gap:8px;margin-top:6px}
+.tog{display:flex;align-items:flex-start;gap:10px;background:var(--in);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:13px;transition:.2s}
+.tog:hover{border-color:var(--gold)}
+.tog input{margin-top:3px;accent-color:var(--em);width:15px;height:15px;flex:none}
 /* Maya the robot */
-.botslot{width:120px;flex:none;animation:float 3.6s ease-in-out infinite}
-.botslot svg{width:100%;display:block;overflow:visible}
+.botslot{width:120px;flex:none;animation:float 3.6s ease-in-out infinite;cursor:pointer}
+.botslot svg{width:100%;display:block;overflow:visible;transform-origin:50% 100%}
 @keyframes float{50%{transform:translateY(-8px)}}
 .eye{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
@@ -126,7 +141,7 @@ label.l{font-size:12px;font-weight:700;color:var(--mu);display:block;margin-bott
 .tg{font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid;display:inline-block}
 .back{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center}
 .back.on{display:flex}
-.sheet{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:26px 26px 0 0;padding:24px;max-height:88vh;overflow:auto;animation:up .4s cubic-bezier(.16,1,.3,1)}
+.sheet{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:26px 26px 0 0;padding:24px;max-height:88vh;overflow:auto;animation:up .4s cubic-bezier(.16,1,.3,1)}
 @media(min-width:560px){.back{align-items:center}.sheet{border-radius:26px}}
 @keyframes up{from{transform:translateY(60px);opacity:0}}
 .row{padding:13px;margin-top:9px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
@@ -134,7 +149,6 @@ label.l{font-size:12px;font-weight:700;color:var(--mu);display:block;margin-bott
 .dots{display:flex;gap:6px;align-items:center}.dots button{height:8px;width:8px;border-radius:9px;border:0;background:var(--line);padding:0;transition:.3s}.dots .on{width:22px;background:var(--gold)}
 .cf{position:fixed;top:-12px;width:9px;height:14px;z-index:99;pointer-events:none;animation:fall 2.2s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
-.botslot{cursor:pointer}.botslot svg{transform-origin:50% 100%}
 .eyes{transform:translate(var(--ex,0px),var(--ey,0px));transition:transform .12s}
 .ex{display:none}[data-m=happy] .eh,[data-m=love] .el,[data-m=sad] .es{display:block}
 [data-m=happy] .eyes,[data-m=love] .eyes{visibility:hidden}
@@ -154,7 +168,7 @@ html,body{height:100%;overflow:hidden}
 .scr{padding-top:14px}.botslot{width:80px!important}
 .hero h1{font-size:clamp(28px,3vw,36px);margin:10px 0 8px}
 #s1.on{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;align-content:start}
-#s1>*{grid-column:1}#s1>.card{grid-column:2;grid-row:1/span 6;align-self:start}
+#s1>*{grid-column:1}#s1>.card{grid-column:2;grid-row:1/span 7;align-self:start}
 #s1>p{margin:0 0 12px!important}.drop{padding:18px 14px}
 #s1 .stats{grid-template-columns:1fr;gap:8px;margin:0}
 #s1 .stat{display:grid;grid-template-columns:120px 1fr;column-gap:14px;row-gap:2px;padding:10px 14px;align-items:center}
@@ -162,9 +176,9 @@ html,body{height:100%;overflow:hidden}
 #s2 .duo{margin-bottom:4px!important}#s2 h2{font-size:26px!important}#s2>p{margin:0 0 10px!important}
 #s2 .card{grid-template-columns:1fr 1fr;gap:14px 24px!important;padding:18px}
 #s2 .card>:nth-child(1){grid-template-columns:1fr 1fr!important}
-#s2 .card>:nth-child(1),#s2 .card>:nth-child(2),#s2 .card>:nth-child(4){grid-column:1}
-#s2 .card>:nth-child(3){grid-column:2;grid-row:1/span 2}#s2 .card>:nth-child(5){grid-column:2;align-self:end}
-#skills{max-height:20vh;overflow:auto}#tasks{max-height:32vh;overflow:auto}
+#s2 .card>:nth-child(1),#s2 .card>:nth-child(2),#s2 .card>:nth-child(4),#s2 .card>:nth-child(5){grid-column:1}
+#s2 .card>:nth-child(3){grid-column:2;grid-row:1/span 3}#s2 .card>:nth-child(6){grid-column:2;align-self:end}
+#skills{max-height:18vh;overflow:auto}#tasks{max-height:36vh;overflow:auto}
 #s3 .card{grid-template-columns:.9fr 1.1fr;grid-template-areas:"a d" "b d" "c d" "e f" "g f";gap:12px 26px!important;text-align:left!important;align-items:start;padding:18px}
 #s3 .card>:nth-child(1){grid-area:a;justify-content:flex-start!important}#s3 .card>:nth-child(2){grid-area:b}#s3 .card>:nth-child(3){grid-area:d}
 #s3 .card>:nth-child(4){grid-area:c;justify-content:flex-start!important}#s3 .card>:nth-child(5){grid-area:e}#s3 .card>:nth-child(6){grid-area:f}#s3 .card>:nth-child(7){grid-area:g;justify-self:start!important}
@@ -173,26 +187,21 @@ html,body{height:100%;overflow:hidden}
 #s4 .col{display:grid;gap:14px}#s4 #dlBtn,#reality .stat{margin-top:0!important}#s4 .col>div.sm{margin:0 4px!important}
 #s4 .tile{min-height:140px}#s4 .big{font-size:36px}#s4 .col>div:last-child{margin-top:0!important}
 }
-.vsb{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--sky);border-radius:14px;padding:12px 14px;margin:0 0 14px}.vsb p{margin:0 0 6px;font-size:14px}.vsb .lnk{color:var(--sky)}
-.ft{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:16px 0 4px}
-.ft>div:not(.ar){background:var(--sub);border:1px solid var(--line2);border-radius:14px;padding:12px}
-.ft>div:last-child{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--sub))}
-.ft small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);display:block;margin-bottom:4px}
-.ft b{font-size:13px;line-height:1.35;display:block}.ft .ar{color:var(--c);font-size:22px;font-weight:800}
-@media(max-width:440px){.ft{grid-template-columns:1fr}.ft .ar{transform:rotate(90deg);justify-self:center}}
-.cmp{width:100%;border-collapse:separate;border-spacing:0 8px;margin-top:8px;font-size:13px}
-.cmp th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);text-align:left;padding:0 10px}
-.cmp td{padding:11px 10px;background:var(--sub);vertical-align:top}.cmp td:first-child{font-weight:700;border-radius:12px 0 0 12px;width:24%}
-.cmp td:nth-child(2){color:var(--mu)}.cmp td:nth-child(2):before{content:"✕ ";color:var(--co);font-weight:700}
-.cmp td:last-child{border-radius:0 12px 12px 0}.cmp td:last-child:before{content:"✓ ";color:var(--sky);font-weight:700}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 </head>
 <body>
 <header><div class="in">
   <div class="logo"><i>RP</i>RePlace</div>
-  <div style="display:flex;gap:16px;align-items:center"><button class="lnk" onclick="openA()">About us</button><button class="lnk" onclick="openA(1)">Reach us</button><div class="sw" id="sw"></div></div>
+  <div style="display:flex;gap:16px;align-items:center">
+    <button class="lnk" onclick="openA('cmp')">Why not ChatGPT?</button>
+    <button class="lnk" onclick="openA()">About us</button>
+    <button class="lnk" onclick="openA('con')">Reach us</button>
+    <div class="sw" id="sw"></div>
+  </div>
 </div></header>
 
 <div class="layout"><aside class="rail" id="nav"></aside><div class="wrap">
@@ -201,8 +210,11 @@ html,body{height:100%;overflow:hidden}
 <section class="scr hero" id="s1">
   <div class="duo"><div class="botslot" id="b1" data-m="happy" title="Poke Maya"></div><div class="say" id="say1"></div></div>
   <h1>Will AI replace your role, or <span class="vs">multiply it?</span></h1>
-  <div class="vsb"><p>Generic AI guesses from your job title. <b>RePlace scores your actual tasks</b> using verified labor datasets.</p><button class="lnk" onclick="openA(2)">Why not ChatGPT? See the comparison</button></div>
-  <p class="mu" style="margin:0 0 22px;max-width:52ch">Jobs aren't replaced whole, tasks are. See where your own work lands.</p>
+  <div class="diff">
+    Generic AI guesses from your job title. <b>RePlace scores your actual tasks</b> using verified labor datasets.<br>
+    <button class="lnk" onclick="openA('cmp')">Why not ChatGPT? See the comparison</button>
+  </div>
+  <p class="mu" style="margin:0 0 18px;max-width:52ch">Jobs aren't replaced whole, tasks are. See where your own work lands in 2028 and 2031.</p>
   <div class="mu sm" style="margin-bottom:10px">Where work is heading. Tap a number for the source.</div>
   <div class="stats" id="stats"></div>
   <div class="card" style="display:grid;gap:16px">
@@ -211,13 +223,13 @@ html,body{height:100%;overflow:hidden}
     </div>
     <div id="pu">
       <div class="drop" id="drop" tabindex="0" onclick="$('file').click()" ondragover="event.preventDefault();this.classList.add('hov')" ondragleave="this.classList.remove('hov')" ondrop="dropF(event)">
-        <input type="file" id="file" accept=".pdf,.doc,.docx" hidden onchange="pickF(this.files[0])">
+        <input type="file" id="file" accept=".pdf,.docx,.txt" hidden onchange="pickF(this.files[0])">
         <div style="font-size:30px">📄</div>
         <div style="font-weight:700;margin-top:6px">Drop your PDF or DOCX here</div>
         <div class="mu sm">or click to browse, up to 5 MB</div>
       </div>
       <div id="fpill" class="sub" style="display:none;padding:12px;margin-top:12px;justify-content:space-between;align-items:center;gap:10px">
-        <span><b id="fname"></b><br><span class="mu sm">Ready for Maya</span></span>
+        <span><b id="fname"></b><br><span class="mu sm" id="fstat">Ready for Maya</span></span>
         <button class="btn2" onclick="clearF()">Remove</button>
       </div>
     </div>
@@ -226,21 +238,21 @@ html,body{height:100%;overflow:hidden}
       <div class="mu sm" style="display:flex;justify-content:space-between;margin-top:6px"><span>Daily tasks sharpen the score.</span><span id="cc">0 chars</span></div>
     </div>
     <div>
-      <div class="mu sm" style="margin-bottom:8px">No resume handy? Meet a sample person:</div>
+      <div class="mu sm" style="margin-bottom:8px">No resume handy? Try an instant sample:</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap" id="personas"></div>
     </div>
-    <div class="mu sm">🔒 Nothing is stored. Personal details are stripped before Maya reads a word. <button class="lnk" onclick="openA()">Who we are</button></div>
+    <div class="err" id="err1"></div>
+    <div class="mu sm">🔒 Nothing is stored. Your file is read in your browser and personal details are ignored. <button class="lnk" onclick="openA()">Who we are</button></div>
     <button class="btn" id="go1" disabled onclick="extract()">Let Maya read it</button>
   </div>
-  
 </section>
 
 <!-- 2 VERIFY -->
 <section class="scr" id="s2">
   <div class="duo" style="margin-bottom:16px"><div class="botslot" id="b2" data-m="think" style="width:96px" title="Poke Maya"></div><div class="say" id="say2"></div></div>
   <h2 style="font-size:30px;font-weight:800;margin-bottom:6px">Did Maya get you right?</h2>
-  <p class="mu" style="margin:0 0 18px">Small models misread formatting. Fix anything off before the deep scan.</p>
-  <div class="card" style="display:grid;gap:22px">
+  <p class="mu" style="margin:0 0 18px">Verify your tasks before the deterministic scoring engine runs.</p>
+  <div class="card" style="display:grid;gap:20px">
     <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
       <div><label class="l">Current role</label><input type="text" id="vRole" oninput="gate()"></div>
       <div><label class="l">Industry</label><input type="text" id="vInd" oninput="gate()"></div>
@@ -255,6 +267,13 @@ html,body{height:100%;overflow:hidden}
       <div id="tasks"></div>
       <div style="display:flex;gap:8px"><input type="text" id="newTk" placeholder="Add another weekly task" onkeydown="if(event.key==='Enter')addTk()"><button class="btn2" onclick="addTk()">Add</button></div>
     </div>
+    <div>
+      <label class="l">Human-accountability guardrails (optional)</label>
+      <div class="togs">
+        <label class="tog"><input type="checkbox" id="accBudget" onchange="syncAcc()"><span><b>Budget or strategy sign-off</b><br><span class="mu sm">You own P&L, pricing, hiring, or final executive trade-offs.</span></span></label>
+        <label class="tog"><input type="checkbox" id="accLegal" onchange="syncAcc()"><span><b>Client, regulatory, or legal liability</b><br><span class="mu sm">A human must legally or contractually sign off on your work.</span></span></label>
+      </div>
+    </div>
     <div class="sub" style="padding:14px" id="gbox">
       <b id="gtitle" style="font-size:13px"></b>
       <div class="gate" id="gate"></div>
@@ -266,8 +285,8 @@ html,body{height:100%;overflow:hidden}
 <!-- 3 SCAN -->
 <section class="scr" id="s3">
   <div class="card" style="text-align:center;display:grid;gap:18px">
-    <div class="duo" style="justify-content:center"><div class="botslot" data-m="scan" style="width:104px"></div></div>
-    <div><div class="mu sm" id="stage" style="font-weight:700">Maya is scanning</div><h2 style="font-size:28px;font-weight:800;margin-top:4px">Sorting your work into three piles</h2></div>
+    <div class="duo" style="justify-content:center"><div class="botslot" id="b3" data-m="scan" style="width:104px"></div></div>
+    <div><div class="mu sm" id="stage" style="font-weight:700">Maya is scanning</div><h2 style="font-size:28px;font-weight:800;margin-top:4px">Scoring your tasks deterministically</h2></div>
     <div class="doc"><div class="beam"></div><div id="lines"></div></div>
     <div style="display:flex;justify-content:center;gap:16px;font-size:12px;flex-wrap:wrap"><span class="no">● Automates</span><span style="color:var(--gold)">● AI speeds up</span><span class="ok">● Stays human</span></div>
     <div class="prog"><i id="pbar"></i></div>
@@ -275,7 +294,11 @@ html,body{height:100%;overflow:hidden}
       <div style="display:flex;justify-content:space-between" class="sm"><b style="color:var(--gold)">Did you know?</b><span><span id="fc" class="mu"></span> <button class="btn2" style="padding:3px 10px" onclick="nextFact()">Next</button></span></div>
       <p id="fact" style="margin:8px 0 0;font-size:14px;min-height:64px"></p>
     </div>
-    <button class="btn2" style="justify-self:center" onclick="go(4)">Skip the wait</button>
+    <div class="err" id="err3"></div>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn2" id="back3" style="display:none" onclick="go(2)">Back to verify</button>
+      <button class="btn2" id="skipBtn" onclick="tryFinishScan()">Skip the wait</button>
+    </div>
   </div>
 </section>
 
@@ -309,6 +332,7 @@ html,body{height:100%;overflow:hidden}
 
 </div></div>
 
+<!-- TILE DETAIL DRAWER -->
 <div class="back" id="back" onclick="closeD()"><div class="sheet" onclick="event.stopPropagation()">
   <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
     <div><span class="tg" id="dTag"></span><h3 id="dTitle" style="font-size:24px;font-weight:800;margin:8px 0 2px"></h3><div class="mu sm" id="dSub"></div></div>
@@ -318,48 +342,57 @@ html,body{height:100%;overflow:hidden}
   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)"><button class="btn2" onclick="navD(-1)">Prev</button><div class="dots" id="dots"></div><button class="btn2" onclick="navD(1)">Next</button></div>
 </div></div>
 
+<!-- ABOUT / WHY NOT CHATGPT MODAL -->
 <div class="back" id="about" onclick="closeA()"><div class="sheet ab" onclick="event.stopPropagation()">
   <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><h3 style="font-size:26px;font-weight:800">About Project RePlace</h3><button class="btn2" style="border-radius:50%;width:34px;height:34px;padding:0" aria-label="Close" onclick="closeA()">✕</button></div>
-  <div class="tabs" style="margin-top:14px"><button id="tA" class="on" onclick="aTab(0)">About us</button><button id="tW" onclick="aTab(1)">Why not ChatGPT?</button></div>
-  <div id="aAbout"><h4>Who we are</h4><p>A small independent team from business and technology who got tired of AI career advice that is either panic or hype.</p>
-  <h4>Why we do this</h4><p>Most people do not need a prediction about whole professions. They need to know which of their own tasks are at risk, which ones get faster, and what to learn next. RePlace answers that in two minutes, in plain language, using published research instead of guesswork.</p>
-  <h4>What we promise</h4><ul><li>Your resume is never stored.</li><li>Every statistic links to its source.</li><li>Scores are estimates to start a decision, not predictions of your future.</li></ul>
-  <h4 id="aCon">Reach us</h4><p>Feedback, a question about your report, or want RePlace for your team? Write to <a href="mailto:hello@projectreplace.example" style="color:var(--gold)">hello@projectreplace.example</a></p></div>
-  <div id="aWhy" style="display:none"><p style="margin-top:14px">Generic AI guesses from your job title. RePlace scores your actual tasks using verified labor datasets.</p>
-  <table class="cmp"><tr><th></th><th>Generic chatbot</th><th>RePlace</th></tr>
-  <tr><td>Scoring basis</td><td>Title-based guessing</td><td>Task-level evidence (O*NET, ESCO, Eloundou / AIOE)</td></tr>
-  <tr><td>Consistency</td><td>Drifts every run</td><td>Deterministic backend math</td></tr>
-  <tr><td>Accuracy check</td><td>Blind assumptions</td><td>Human-in-the-loop verification (Screen 2)</td></tr>
-  <tr><td>Career horizon</td><td>Vague advice</td><td>Structured 2-Year &amp; 5-Year roadmap + WEF skills</td></tr></table>
-  <p class="mu sm">Datasets: O*NET (US Dept. of Labor), ESCO (European Commission), Eloundou et al. 2023, AIOE (Felten et al.).</p></div>
+  <h4 id="aCmp">Why not just paste your resume into ChatGPT?</h4>
+  <table class="cmp">
+    <thead><tr><th>What matters</th><th>Generic chatbot</th><th>Project RePlace</th></tr></thead>
+    <tbody>
+      <tr><td><b>Scoring basis</b></td><td>Title-based guessing from memory</td><td>Task-level evidence (O*NET, ESCO, Eloundou / AIOE)</td></tr>
+      <tr><td><b>Consistency</b></td><td>Drifts every time you run it</td><td>Deterministic backend math—zero hallucinated scores</td></tr>
+      <tr><td><b>Accuracy check</b></td><td>Blind assumptions about seniority</td><td>Human-in-the-loop verification & sign-off guardrails</td></tr>
+      <tr><td><b>Career horizon</b></td><td>Vague "learn AI" paragraphs</td><td>Structured 2-Year (2028) & 5-Year (2031) roadmap</td></tr>
+    </tbody>
+  </table>
+  <h4>Who we are</h4><p>A small independent team from business and technology who got tired of AI career advice that is either panic or hype.</p>
+  <h4>Why we do this</h4><p>Most people do not need a prediction about whole professions. They need to know which of their own tasks are at risk, which ones get faster, and what to learn next in 2 years and 5 years.</p>
+  <h4>What we promise</h4><ul><li>Your resume is never stored.</li><li>Every statistic links to its published source.</li><li>Scores are deterministic estimates to guide decisions, not predictions.</li></ul>
+  <h4 id="aCon">Reach us</h4><p>Feedback, a question about your report, or want RePlace for your team? Write to <a href="mailto:hello@projectreplace.example" style="color:var(--gold)">hello@projectreplace.example</a></p>
 </div></div>
+
 <script>
+if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&','<':'<','>':'>','"':'"'}[c]));
 const bc=c=>`color-mix(in srgb,${c} 40%,transparent)`;
 const BOT=`<svg viewBox="0 0 120 130"><line x1="60" y1="8" x2="60" y2="24" stroke="#e5b869" stroke-width="3"/><circle class="ant" cx="60" cy="8" r="5" fill="#e5b869"/><rect x="22" y="24" width="76" height="62" rx="20" fill="#1d1d22" stroke="#3a3a42" stroke-width="2"/><rect x="32" y="34" width="56" height="42" rx="13" fill="#0a0a0c"/><g class="eyes"><rect class="eye" x="43" y="44" width="10" height="14" rx="5" fill="#e5b869"/><rect class="eye" x="67" y="44" width="10" height="14" rx="5" fill="#e5b869"/></g><path class="ex eh" d="M41 56q7-11 14 0M65 56q7-11 14 0" fill="none" stroke="#e5b869" stroke-width="3.5" stroke-linecap="round"/><text class="ex el" x="40" y="60" font-size="19" fill="#f87171">♥</text><text class="ex el" x="64" y="60" font-size="19" fill="#f87171">♥</text><path class="ex es" d="M40 42l16-4M80 42l-16-4" stroke="#e5b869" stroke-width="2.5" stroke-linecap="round"/><circle class="ex es tear" cx="49" cy="62" r="3" fill="#7dd3fc"/><path class="mo m-happy" d="M47 62q13 15 26 0z"/><path class="mo m-sad" d="M49 71q11-9 22 0"/><path class="mo m-ok" d="M49 65q11 8 22 0"/><path class="mo m-think" d="M51 67h18"/><circle class="mo m-wow" cx="60" cy="67" r="4"/><rect x="36" y="92" width="48" height="30" rx="12" fill="#1d1d22" stroke="#3a3a42" stroke-width="2"/><circle cx="60" cy="107" r="5" fill="#34d399"/><rect x="12" y="96" width="14" height="8" rx="4" fill="#3a3a42"/><rect class="arm" x="86" y="96" width="22" height="8" rx="4" fill="#e5b869"/></svg>`;
 document.querySelectorAll('.botslot').forEach(s=>s.innerHTML=BOT);
 
 const P={
-analyst:{label:'Financial analyst',file:'Financial_Analyst_2026.pdf',role:'Senior financial analyst',ind:'Corporate finance and SaaS',verdict:'Strong upside: AI speeds up most of your week, and the judgment calls stay with you.',
+analyst:{label:'Financial analyst',file:'Financial_Analyst_2026.pdf',role:'Senior financial analyst',ind:'Corporate finance and SaaS',accountability:{budgetSignOff:true,legalOrClientLiability:false},
+ verdict:'Strong upside: AI compresses routine reporting while executive judgment stays with you.',
  skills:['Financial modeling (Excel)','SQL and data extraction','Executive stakeholder alignment','Variance and KPI reporting','Board budget negotiation'],
  tasks:['Consolidate monthly P&L variance reports across 4 business units','Build driver-based revenue forecasts and scenario models','Present burn and margin trade-offs to the CFO and VP leads','Audit SaaS unit economics and cohort retention'],
- h2:{t:'Same job, smarter tools',e:'Finance analyst who checks AI',f:'Writing queries and building weekly decks by hand',to:'Reviewing AI-drafted reports and catching what looks off',b:['Report drafts and data pulls come back in minutes, ready for you to review.','You write the question, then check the numbers instead of building them.','Spotting a wrong assumption early becomes your most valued skill.']},
- h5:{t:'The person who signs off',e:'Head of financial decisions',f:'Specialist who runs the finance tools',to:'Decision-maker who owns risk, edge cases and final sign-off',b:['AI handles routine forecasts and flags problems around the clock.','You own the exceptions: unusual deals, risk calls and rules.','A named person must approve the numbers, and that person is you.']},
- acts:[{t:'Automate your monthly report commentary',g:'Quick win',s:'Use AI to draft the monthly numbers commentary and save 6+ hours a week.'},{t:'Own pricing and deal decisions',g:'Hard to replace',s:'Build your value where only a person can be held responsible.'},{t:'Become the person who double-checks AI forecasts',g:'Skill to learn',s:'Catch the wrong assumptions AI sometimes makes.'}]},
-pm:{label:'Product manager',file:'Lead_Product_Manager_2026.docx',role:'Lead product manager',ind:'B2B cloud software',verdict:'Strong resilience: AI removes the busywork and rewards product taste.',
+ h2:{t:'Manual sheets compress into AI review',e:'AI-Augmented Finance Analyst',from:'Building monthly P&L sheets & SQL pulls',to:'Auditing AI-drafted variances & assumptions',b:['First-pass variance commentary and data pulls generate automatically.','One analyst with copilots covers double the business-unit reporting scope.','Catching flawed model assumptions becomes your core daily edge.']},
+ h5:{t:'Value moves from spreadsheets to sign-off',e:'Strategic Finance Decision Owner',from:'Reporting specialist & model builder',to:'Capital allocation & risk governance lead',b:['Autonomous agents monitor live cash burn and flag anomalies continuously.','Your moat shifts to pricing trade-offs, deal structure, and board trust.','Organizations cannot delegate fiduciary sign-off to software.']},
+ acts:[{t:'Automate monthly variance commentary',g:'Quick win',s:'Use AI copilots to draft first-pass P&L narratives and reclaim 6+ hours weekly.'},{t:'Own pricing and deal-desk sign-off',g:'Hard to replace',s:'Anchor your role where a human must own commercial accountability.'},{t:'Master AI forecast auditing',g:'Skill to learn',s:'Build checklists to catch silent hallucinations in AI-generated models.'}]},
+pm:{label:'Product manager',file:'Lead_Product_Manager_2026.docx',role:'Lead product manager',ind:'B2B cloud software',accountability:{budgetSignOff:true,legalOrClientLiability:false},
+ verdict:'Strong resilience: AI eliminates spec busywork and rewards customer taste and alignment.',
  skills:['Product roadmap strategy','Customer discovery interviews','PRD and user story writing','Cross-functional alignment','A/B experiment analysis'],
  tasks:['Turn interview notes and support tickets into feature priorities','Write PRDs, acceptance criteria and release notes','Align engineering, design and GTM on roadmap trade-offs','Analyze funnel conversion and A/B test outcomes'],
- h2:{t:'Showing ideas, not just writing them',e:'Product manager who works with AI',f:'Writing specs and summarizing customer notes by hand',to:'Prompting AI drafts and validating them with real customers',b:['Specs and customer-note summaries take minutes, not days.','You show working demos instead of long documents.','Knowing what customers truly need sets you apart.']},
- h5:{t:'Owning the whole product',e:'Product decision-maker',f:'Feature specialist who manages a backlog',to:'Owner of results, rules and customer trust',b:['AI builds and tests small changes by itself.','You own the tricky cases: privacy, fairness and what to launch.','People set the rules and sign off on the big bets.']},
- acts:[{t:'Show working demos, not long documents',g:'Quick win',s:'Test live flows with customers before spending a sprint.'},{t:'Sort customer complaints every Monday',g:'Time saver',s:'Let AI group customer pain points for you.'},{t:'Check that AI features are safe and accurate',g:'Hard to replace',s:'Lead the testing so leaders trust you with big launches.'}]},
-dev:{label:'Backend engineer',file:'Backend_Engineer_2026.pdf',role:'Backend software engineer',ind:'Cloud infrastructure and APIs',verdict:'Changing fast: routine coding gets automated while system design becomes the whole game.',
+ h2:{t:'Showing working demos, not long specs',e:'AI-Native Product Lead',from:'Writing PRDs, tickets & release notes',to:'Validating live prototypes with customers',b:['PRDs, ticket triage, and interview clustering drop from days to minutes.','Teams expect clickable AI prototypes before committing engineering sprints.','Product taste and customer discovery separate top PMs from note-takers.']},
+ h5:{t:'Owning outcomes, not feature backlogs',e:'Product Business & Governance Owner',from:'Backlog coordinator & spec writer',to:'End-to-end outcome & AI safety owner',b:['Autonomous workflows ship and A/B test minor UX improvements independently.','Product and commercial roles blend around retention, trust, and margin.','Setting guardrails and high-stakes bets anchors human leadership.']},
+ acts:[{t:'Replace long PRDs with live prototypes',g:'Quick win',s:'Test interactive AI-built flows with users before writing full specs.'},{t:'Automate weekly ticket clustering',g:'Time saver',s:'Synthesize support tickets and call notes every Monday in 10 minutes.'},{t:'Lead AI evals and safety sign-off',g:'Hard to replace',s:'Own quality benchmarks so leadership trusts you with high-risk launches.'}]},
+dev:{label:'Backend engineer',file:'Backend_Engineer_2026.pdf',role:'Backend software engineer',ind:'Cloud infrastructure and APIs',accountability:{budgetSignOff:false,legalOrClientLiability:true},
+ verdict:'Changing fast: boilerplate coding automates quickly while architecture and reliability become the game.',
  skills:['System architecture and distributed design','REST API and CRUD boilerplate','Production incident triage','Unit tests and documentation','Security and compliance governance'],
  tasks:['Design scalable microservices and database schemas','Write CRUD endpoints, API integrations and unit tests','Lead high-severity incident triage and latency debugging','Enforce data privacy, IAM policy and compliance audits'],
- h2:{t:'Reviewing more, typing less',e:'Engineer who guides AI helpers',f:'Writing routine code and tests by hand',to:'Prompting AI and reviewing what it writes',b:['AI writes most of the routine code and tests.','You spend your time checking the work, design and security.','Fixing tricky, hard-to-find problems makes you stand out.']},
- h5:{t:'Designing the whole system',e:'Systems decision-maker',f:'Tool specialist who builds features',to:'Owner of design, security and final release approval',b:['Systems fix routine slowdowns by themselves.','You own the rare failures AI cannot handle alone.','Deep expertise and accountability keep pay high.']},
- acts:[{t:'Hand routine code and tests to AI',g:'Quick win',s:'Free your hours for design reviews.'},{t:'Become the expert at fixing hard outages',g:'Hard to replace',s:'Own the messy failures AI cannot see the full picture of.'},{t:'Learn to keep AI tools safe and fast',g:'Skill to learn',s:'Learn speed tuning, privacy protection and safe testing.'}]}
+ h2:{t:'Reviewing architecture, typing less CRUD',e:'AI-Orchestrating Backend Engineer',from:'Writing boilerplate endpoints & unit tests',to:'Reviewing AI PRs, security & edge cases',b:['Copilots draft 70%+ of routine CRUD endpoints, schemas, and test suites.','Output expectations rise—engineers own entire services end to end.','Debugging subtle distributed failures becomes the clearest seniority signal.']},
+ h5:{t:'Designing resilient, compliant systems',e:'Principal Systems & Reliability Architect',from:'Feature coder & ticket implementer',to:'System boundary, security & risk owner',b:['Self-healing pipelines handle routine scaling, patching, and regressions.','Your moat lives in IAM security, data governance, and system trade-offs.','Accountable engineers who prevent costly outages command top pay.']},
+ acts:[{t:'Offload CRUD and test boilerplate',g:'Quick win',s:'Use coding agents for routine scaffolding and reinvest time in design reviews.'},{t:'Own messy production incident triage',g:'Hard to replace',s:'Build deep mastery in cross-service outages AI lacks full context to solve.'},{t:'Specialize in AI security & latency',g:'Skill to learn',s:'Learn guardrails, PII redaction, and cost/latency tuning for AI systems.'}]}
 };
+
 const SRC={wef:['WEF Future of Jobs 2025','https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/'],wef2:['WEF Future of Jobs 2025','https://weforum.org/reports/the-future-of-jobs-report-2025'],imf:['IMF, January 2024','https://www.imf.org/en/blogs/articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity'],pwc:['PwC AI Jobs Barometer 2026','https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html']};
 const NEWS=[
 {n:78,pre:'+',suf:'M',h:'net new jobs worldwide by 2030',sl:'WEF 2025',t:'net new jobs worldwide by 2030 (about 170 million created, 92 million lost).',s:'wef'},
@@ -370,17 +403,16 @@ const NEWS=[
 {n:69,suf:'%',t:'growth in job postings asking for AI skills, versus 9% for all jobs.',s:'pwc'},
 {n:7,suf:' in 10',t:'employers call analytical thinking essential, the top skill on their list.',s:'wef2'}];
 const FACTS=NEWS.map(x=>(x.pre||'')+x.n+x.suf+' '+x.t+' ('+SRC[x.s][0]+')');
-const SAYS={1:"Hi, I'm Maya. Drop in your resume and I'll show you where AI helps and where it hurts.",2:"I read it twice. Check my work, I can mistake a title for a skill.",};
-const HUM=null;
+const SAYS={1:"Hi, I'm Maya. Drop in your resume and I'll show you where AI helps and where it hurts.",2:"I read it carefully. Fix anything off before we run the deterministic score."};
 
-let lastOk=null,cur=1,key='analyst',has=false,prof={role:'',ind:'',skills:[],tasks:[]},cache=null,committed=new Set(),tm=[],fi=0,fiv,dIdx=0;
+let lastOk=null,cur=1,key='analyst',isSample=false,rawResumeText='',prof={role:'',ind:'',skills:[],tasks:[],accountability:{budgetSignOff:false,legalOrClientLiability:false}};
+let cache=null,liveResult=null,scanDone=false,apiDone=false,committed=new Set(),tm=[],fi=0,fiv,dIdx=0;
 
-/* typewriter */
 const tw={};
-function say(id,t){clearInterval(tw[id]);const el=$(id);el.firstChild&&(el.textContent='');let i=0;tw[id]=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(tw[id])},22)}
+function say(id,t){clearInterval(tw[id]);const el=$(id);if(!el)return;el.textContent='';let i=0;tw[id]=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(tw[id])},20)}
+function showErr(id,msg){const e=$(id);if(!e)return;e.textContent=msg||'';e.classList.toggle('on',Boolean(msg))}
 
-/* nav */
-const NAMES=['Upload','Verify','Scan','Report'],SUBS=['Resume or paste','Check the read','About 10 seconds','Your results'],TIPS=['Takes about 2 minutes. Nothing you enter is stored.','Edit anything Maya got wrong. Better input, better score.','Hang tight. Maya is sorting your tasks.','Tap the tiles, commit to your moves, then download your PDF.'];
+const NAMES=['Upload','Verify','Scan','Report'],SUBS=['Resume or paste','Check the read','Live scoring','2028 & 2031'],TIPS=['Takes about 2 minutes. Nothing you enter is stored.','Edit anything Maya got wrong. Better input, sharper score.','Hang tight. Running deterministic math + 2028/2031 synthesis.','Tap the tiles, commit to your moves, then download your PDF.'];
 function nav(){$('nav').innerHTML=NAMES.map((n,i)=>`<button class="it ${i+1===cur?'on':i+1<cur?'done':''}" onclick="${i+1<cur&&i+1!==3?`go(${i+1})`:''}"><b>${i+1<cur?'✓':i+1}</b><span><span class="t">${n}</span><small>${SUBS[i]}</small></span></button>`).join('')+`<div class="tip">${TIPS[cur-1]}</div>`}
 function go(n){
   cur=n;tm.forEach(clearTimeout);tm=[];clearInterval(fiv);
@@ -389,31 +421,111 @@ function go(n){
   if(n===1){say('say1',SAYS[1]);document.querySelectorAll('.sn').forEach(cnt)}
   if(n===2){lastOk=null;fillVerify();say('say2',SAYS[2])}
   if(n===3)scan();
-  if(n===4){report();chkDl()}
+  if(n===4)report();
   scrollTo({top:0,behavior:'smooth'});
 }
 
-/* intake */
+/* intake + in-browser PDF/DOCX extraction */
 $('personas').innerHTML=Object.entries(P).map(([k,p])=>`<button class="chip" data-k="${k}" onclick="loadP('${k}')">${p.label}</button>`).join('');
 function tab(m){$('tU').classList.toggle('on',m==='u');$('tP').classList.toggle('on',m==='p');$('pu').style.display=m==='u'?'':'none';$('pp').style.display=m==='p'?'':'none'}
-function setIn(v){has=v;$('go1').disabled=!v}
-function loadP(k){key=k;const p=P[k];prof={role:p.role,ind:p.ind,skills:[...p.skills],tasks:[...p.tasks]};document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('sel',c.dataset.k===k));showF(p.file);setIn(true)}
-function showF(n){$('fname').textContent=n;$('fpill').style.display='flex'}
-function pickF(f){if(!f)return;showF(f.name);key='analyst';prof={role:'',ind:'',skills:[...P.analyst.skills],tasks:[...P.analyst.tasks]};prof.role='Operations and strategy specialist';prof.ind='Business services';document.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));setIn(true)}
-function dropF(e){e.preventDefault();$('drop').classList.remove('hov');pickF(e.dataTransfer.files[0])}
-function clearF(){$('fpill').style.display='none';document.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));setIn($('paste').value.trim().length>=15)}
-function pasteIn(){const t=$('paste').value;$('cc').textContent=t.length+' chars';setIn(t.trim().length>=15||$('fpill').style.display==='flex')}
-function extract(){
-  const t=$('paste').value.trim();
-  if(!document.querySelector('.chip.sel')&&$('fpill').style.display!=='flex'&&t.length>=15){
-    const L=t.split('\n').map(l=>l.replace(/^[-•*]\s*/,'').trim()).filter(Boolean);
-    key='analyst';prof={role:L[0].slice(0,50),ind:'Business services',skills:[...P.analyst.skills],tasks:L.length>=4?L.slice(1,5):[...P.analyst.tasks]};
+function setIn(v){$('go1').disabled=!v}
+function loadP(k){
+  key=k;isSample=true;rawResumeText='';showErr('err1','');
+  const p=P[k];
+  prof={role:p.role,ind:p.ind,skills:[...p.skills],tasks:[...p.tasks],accountability:{...p.accountability}};
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('sel',c.dataset.k===k));
+  showF(p.file,'Instant sample loaded');setIn(true);
+}
+function showF(n,st){$('fname').textContent=n;$('fstat').textContent=st||'Ready for Maya';$('fpill').style.display='flex'}
+
+async function readPdfText(file){
+  const buf=await file.arrayBuffer();
+  const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+  let out='';
+  for(let i=1;i<=Math.min(pdf.numPages,10);i++){
+    const page=await pdf.getPage(i);
+    const content=await page.getTextContent();
+    out+=content.items.map(it=>it.str).join(' ')+'\n';
   }
-  go(2);
+  return out.trim();
+}
+async function readDocxText(file){
+  const buf=await file.arrayBuffer();
+  const res=await mammoth.extractRawText({arrayBuffer:buf});
+  return (res.value||'').trim();
+}
+
+async function pickF(f){
+  if(!f)return;
+  showErr('err1','');isSample=false;rawResumeText='';
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));
+  if(f.size>5*1024*1024){showErr('err1','File is larger than 5 MB. Please upload a smaller PDF/DOCX or paste your text.');return}
+  const ext=(f.name.split('.').pop()||'').toLowerCase();
+  showF(f.name,'Reading file in your browser...');setIn(false);
+  try{
+    let text='';
+    if(ext==='pdf'){text=await readPdfText(f)}
+    else if(ext==='docx'){text=await readDocxText(f)}
+    else if(ext==='txt'){text=(await f.text()).trim()}
+    else{throw new Error('Please upload a PDF, DOCX, or TXT file (or use the Paste text tab).')}
+    if(text.length<30){throw new Error('Could not read enough text from that file (it may be a scanned image). Try the Paste text tab instead.')}
+    rawResumeText=text;
+    showF(f.name,`Read ${text.length.toLocaleString()} chars locally — ready for Maya`);
+    setIn(true);
+  }catch(e){
+    $('fpill').style.display='none';
+    showErr('err1',e.message||'Could not read that file. Try pasting your resume text instead.');
+    setIn($('paste').value.trim().length>=15);
+  }
+}
+function dropF(e){e.preventDefault();$('drop').classList.remove('hov');pickF(e.dataTransfer.files[0])}
+function clearF(){$('fpill').style.display='none';$('file').value='';rawResumeText='';isSample=false;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));showErr('err1','');setIn($('paste').value.trim().length>=15)}
+function pasteIn(){
+  isSample=false;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));
+  const t=$('paste').value;$('cc').textContent=t.length+' chars';
+  showErr('err1','');setIn(t.trim().length>=15||rawResumeText.length>=30);
+}
+
+async function extract(){
+  showErr('err1','');
+  if(isSample){go(2);return}
+  const text=rawResumeText||$('paste').value.trim();
+  if(text.length<15){showErr('err1','Please upload a resume or paste at least a few lines first.');return}
+  const btn=$('go1');btn.disabled=true;btn.textContent='Maya is reading your resume...';
+  $('b1').dataset.m='scan';
+  try{
+    const res=await fetch('/api/extract',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({resumeText:text})});
+    const data=await res.json();
+    if(!res.ok)throw new Error(data.error||'Extraction failed');
+    prof={
+      role:data.role||'',
+      ind:data.ind||'',
+      skills:Array.isArray(data.skills)?data.skills:[],
+      tasks:Array.isArray(data.tasks)?data.tasks:[],
+      accountability:{
+        budgetSignOff:Boolean(data.accountability?.budgetSignOff),
+        legalOrClientLiability:Boolean(data.accountability?.legalOrClientLiability)
+      }
+    };
+    go(2);
+  }catch(e){
+    $('b1').dataset.m='sad';
+    showErr('err1','Maya hit a snag: '+(e.message||'Could not reach the server. Please try again.'));
+  }finally{
+    btn.disabled=false;btn.textContent='Let Maya read it';
+  }
 }
 
 /* verify */
-function fillVerify(){$('vRole').value=prof.role;$('vInd').value=prof.ind;rSk();rTk();gate()}
+function fillVerify(){
+  $('vRole').value=prof.role||'';$('vInd').value=prof.ind||'';
+  $('accBudget').checked=Boolean(prof.accountability?.budgetSignOff);
+  $('accLegal').checked=Boolean(prof.accountability?.legalOrClientLiability);
+  rSk();rTk();gate();
+}
+function syncAcc(){
+  prof.accountability={budgetSignOff:$('accBudget').checked,legalOrClientLiability:$('accLegal').checked};
+}
 function rSk(){$('skills').innerHTML=prof.skills.length?prof.skills.map((s,i)=>`<span class="pill">${esc(s)}<button onclick="prof.skills.splice(${i},1);rSk();gate()" aria-label="Remove">×</button></span>`).join(''):'<span class="mu sm">Add at least 3 skills below.</span>'}
 function rTk(){$('tasks').innerHTML=prof.tasks.map((t,i)=>`<div class="task"><b style="color:var(--gold);font-size:12px">${i+1}</b><input type="text" value="${esc(t)}" oninput="prof.tasks[${i}]=this.value;gate()"><button class="btn2" style="padding:2px 9px;box-shadow:none" onclick="prof.tasks.splice(${i},1);rTk();gate()" aria-label="Remove">×</button></div>`).join('')}
 function addSk(){const v=$('newSk').value.trim();if(!v)return;prof.skills.push(v);$('newSk').value='';rSk();gate()}
@@ -431,24 +543,76 @@ function gate(){
   if(lastOk!==all){if(lastOk!==null)say('say2',all?'Perfect. Hit scan when you are ready.':'Hmm, I need a little more to go on.');lastOk=all;$('b2').dataset.m=all?'happy':'sad'}
 }
 
-/* classify */
-const HUM_K=['negotiat','stakeholder','alignment','leadership','board','interview','strategy','governance','trust','ethic','sign-off','architect','incident','triage','security','present','lead','design','enforce','discovery','compliance','audit'];
-const AUTO_K=['excel','sql','report','reconcil','documentation','data entry','extraction','schedul','prd','ticket','crud','boilerplate','unit test','consolidate','write','release notes','analyze'];
-function cls(x){const l=x.toLowerCase();
-  if(HUM_K.some(k=>l.includes(k)))return{lv:'Stays human',c:'e',n:'Judgment and trust. AI cannot own the sign-off.'};
-  if(AUTO_K.some(k=>l.includes(k)))return{lv:'Automates',c:'r',n:'Repetitive work AI tools already do well.'};
-  return{lv:'AI speeds up',c:'g',n:'Expect 3x to 5x faster output with the right tools.'}}
+/* local preview classifier for scan animation + instant sample demos */
+const HUM_K=['negotiat','stakeholder','alignment','leadership','board','interview','strategy','governance','trust','ethic','sign-off','architect','incident','triage','security','present','lead','design','enforce','discovery','compliance','audit','budget','legal','client'];
+const AUTO_K=['excel','sql','report','reconcil','documentation','data entry','extraction','schedul','prd','ticket','crud','boilerplate','unit test','consolidate','write','release notes','invoice','billing','template'];
+function cls(x){const l=String(x||'').toLowerCase();
+  if(HUM_K.some(k=>l.includes(k)))return{lv:'Stays human',c:'e',n:'High judgment or trust. AI cannot own the final sign-off.'};
+  if(AUTO_K.some(k=>l.includes(k)))return{lv:'Automates',c:'r',n:'Structured, repeatable work AI tools already do well.'};
+  return{lv:'AI speeds up',c:'g',n:'AI copilots multiply output 3x–5x, shifting you to review.'}}
 
-/* scan */
+function buildSampleResult(){
+  const p=P[key];
+  const sk=prof.skills.map(s=>({name:s,...cls(s)}));
+  const tk=prof.tasks.filter(t=>t.trim().length>2).map(t=>({name:t,...cls(t)}));
+  const all=sk.concat(tk),n=Math.max(1,all.length);
+  const h=all.filter(x=>x.c==='e').length,a=all.filter(x=>x.c==='r').length;
+  const boost=(prof.accountability?.budgetSignOff?8:0)+(prof.accountability?.legalOrClientLiability?10:0);
+  let pH=Math.min(70,Math.max(15,Math.round(h/n*100)+boost));
+  let pA=Math.min(65,Math.max(10,Math.round(a/n*100)-Math.round(boost*0.5)));
+  if(pH+pA>88)pA=Math.max(10,88-pH);
+  const pG=Math.max(12,100-pH-pA);
+  const sc=Math.min(95,Math.max(30,Math.round(pH+pG*0.76)));
+  return{role:prof.role||p.role,ind:prof.ind||p.ind,sc,pA,pG,pH,sk,tk,verdict:p.verdict,h2:p.h2,h5:p.h5,acts:p.acts};
+}
+
+/* scan + live /api/analyze call */
 function scan(){
-  const items=prof.tasks.filter(t=>t.trim().length>2).slice(0,5),L=$('lines'),bar=$('pbar');
+  showErr('err3','');$('back3').style.display='none';$('b3').dataset.m='scan';
+  liveResult=null;scanDone=false;apiDone=false;
+  $('skipBtn').disabled=false;$('skipBtn').textContent='Skip the wait';
+  const cleanTasks=prof.tasks.filter(t=>t.trim().length>2);
+  const items=cleanTasks.slice(0,5),L=$('lines'),bar=$('pbar');
   L.innerHTML=items.map((t,i)=>`<div class="ln" id="ln${i}"><span>${esc(t.length>58?t.slice(0,56)+'…':t)}</span><em></em></div>`).join('');
   bar.style.width='6%';$('stage').textContent='Maya is scanning';
-  const lab=['Checking which tasks AI can already do','Looking ahead to 2028 and 2031','Drafting your 3 moves'];
-  const step=900;
-  items.forEach((t,i)=>tm.push(setTimeout(()=>{const c=cls(t),e=$('ln'+i);if(!e)return;e.className='ln hit '+c.c;e.querySelector('em').textContent=c.lv;bar.style.width=(10+80*(i+1)/items.length)+'%';$('stage').textContent=lab[Math.min(2,Math.floor(3*i/items.length))]},step*(i+1))));
-  tm.push(setTimeout(()=>{if(cur===3)go(4)},step*(items.length+1)+500));
+  const lab=['Checking task exposure against O*NET / Eloundou rubric','Mapping your 2028 and 2031 role shifts','Drafting your 3 high-impact moves'];
+  const step=850;
+  items.forEach((t,i)=>tm.push(setTimeout(()=>{
+    const c=cls(t),e=$('ln'+i);if(!e)return;
+    e.className='ln hit '+c.c;e.querySelector('em').textContent=c.lv;
+    bar.style.width=(10+78*(i+1)/items.length)+'%';
+    $('stage').textContent=lab[Math.min(2,Math.floor(3*i/items.length))];
+  },step*(i+1))));
+  tm.push(setTimeout(()=>{scanDone=true;if(apiDone&&cur===3)go(4)},step*(items.length+1)+400));
   fi=0;renderFact();fiv=setInterval(nextFact,3200);
+
+  if(isSample){
+    liveResult=buildSampleResult();
+    apiDone=true;
+  }else{
+    fetch('/api/analyze',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({role:prof.role,ind:prof.ind,skills:prof.skills,tasks:cleanTasks,accountability:prof.accountability})
+    }).then(async res=>{
+      const data=await res.json();
+      if(!res.ok)throw new Error(data.error||'Analysis failed');
+      liveResult=data;apiDone=true;
+      $('pbar').style.width='100%';
+      if(scanDone&&cur===3)go(4);
+    }).catch(e=>{
+      clearInterval(fiv);tm.forEach(clearTimeout);
+      $('b3').dataset.m='sad';
+      $('stage').textContent='Analysis paused';
+      $('skipBtn').disabled=true;
+      $('back3').style.display='';
+      showErr('err3','Could not complete live AI report: '+(e.message||'Please try again.'));
+    });
+  }
+}
+function tryFinishScan(){
+  if(apiDone){go(4)}
+  else{scanDone=true;$('skipBtn').disabled=true;$('skipBtn').textContent='Finishing AI synthesis...'}
 }
 function renderFact(){$('fact').textContent=FACTS[fi];$('fc').textContent=(fi+1)+' / '+FACTS.length}
 function nextFact(){fi=(fi+1)%FACTS.length;renderFact()}
@@ -456,35 +620,30 @@ function nextFact(){fi=(fi+1)%FACTS.length;renderFact()}
 /* report */
 function countUp(el,to,ms){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/ms);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
 function report(){
-  const p=P[key];
-  const sk=prof.skills.map(s=>({name:s,...cls(s)}));
-  const all=sk.concat(prof.tasks.map(t=>cls(t)));
-  const n=Math.max(1,all.length),h=all.filter(x=>x.c==='e').length,a=all.filter(x=>x.c==='r').length;
-  const pH=Math.min(60,Math.max(18,Math.round(h/n*100))),pA=Math.min(55,Math.max(14,Math.round(a/n*100))),pG=Math.max(15,100-pH-pA);
-  const sc=Math.min(94,Math.max(34,Math.round(pH+pG*.78)));
-  $('rRole').textContent=prof.role||p.role;$('rInd').textContent=prof.ind||p.ind;
-  const tier=sc>=72?['Well protected','var(--em)','love',"You're in great shape. "+p.verdict]:sc>=52?['AI will help you','var(--gold)','happy',p.verdict]:['Time to adjust','var(--co)','sad','Your routine work is exposed. The good news: the three moves below close the gap fast.'];
+  const d=liveResult||buildSampleResult();
+  $('rRole').textContent=d.role;$('rInd').textContent=d.ind;
+  const tier=d.sc>=72?['Well protected','var(--em)','love',d.verdict]:d.sc>=52?['AI will multiply you','var(--gold)','happy',d.verdict]:['Time to adjust','var(--co)','sad',d.verdict];
   const b=$('rBadge');b.textContent=tier[0];b.style.color=tier[1];b.style.borderColor=tier[1];
   $('arc').style.stroke=tier[1];$('rbot').dataset.m=tier[2];
   say('say4',tier[3]);
   ['bA','bG','bH'].forEach(i=>$(i).style.width='0');
   $('arc').style.strokeDashoffset='351.9';$('score').textContent='0';
   requestAnimationFrame(()=>setTimeout(()=>{
-    $('bA').style.width=pA+'%';$('bG').style.width=pG+'%';$('bH').style.width=pH+'%';
-    $('arc').style.strokeDashoffset=351.9*(1-sc/100);countUp($('score'),sc,1500)},120));
-  $('pA').textContent=pA+'% automates';$('pG').textContent=pG+'% AI speeds up';$('pH').textContent=pH+'% stays human';
+    $('bA').style.width=d.pA+'%';$('bG').style.width=d.pG+'%';$('bH').style.width=d.pH+'%';
+    $('arc').style.strokeDashoffset=351.9*(1-d.sc/100);countUp($('score'),d.sc,1500)},120));
+  $('pA').textContent=d.pA+'% automates';$('pG').textContent=d.pG+'% AI speeds up';$('pH').textContent=d.pH+'% stays human';
   committed.clear();
-  cache={pA,pG,pH,sk,sc,tier:tier[0],verdict:p.verdict,role:prof.role||p.role,ind:prof.ind||p.ind,h2:p.h2,h5:p.h5,acts:p.acts};
+  cache={...d,tier:tier[0]};
   drawTiles();reality();
 }
 function drawTiles(){
   const d=cache,m=(c,hs)=>`<div class="mini" style="--c:${c}">${hs.map((h,i)=>`<i style="height:${h}px;animation-delay:${i*.1}s"></i>`).join('')}</div>`;
   $('tiles').innerHTML=[
    ['var(--co)','Your work, sorted',`${d.sk.length} skills checked`,'How much could automate',`<div class="big">${d.pA}%</div><div class="mu sm">of your work can automate</div>`,m('var(--co)',[40,22,30,12])],
-   ['var(--gold)','By 2028','Your job in 2 years<br><b style="color:var(--gold)">Task Compression &amp; Copilot Shift</b>',d.h2.t,'',m('var(--gold)',[14,22,32,44])],
-   ['var(--em)','By 2031','Your job in 5 years<br><b style="color:var(--em)">Role Redesign &amp; Accountability</b>',d.h5.t,'',m('var(--em)',[16,26,36,44])],
+   ['var(--gold)','By 2028','Your job in 2 years',d.h2.t,'',m('var(--gold)',[14,22,32,44])],
+   ['var(--em)','By 2031','Your job in 5 years',d.h5.t,'',m('var(--em)',[16,26,36,44])],
    ['var(--sky)','Action plan','Your next moves',`${committed.size} of 3 committed`,'',m('var(--sky)',[44,44,44].map((h,i)=>i<committed.size?h:12))]
-  ].map((t,i)=>`<button class="card tile" style="--c:${t[0]}" onclick="openD(${i})"><div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="tg" style="color:${t[0]};border-color:${bc(t[0])}">${t[1]}</span>${t[5]}</div><div><div class="mu sm" style="margin-top:14px">${t[2]}</div>${t[4]||`<h3 style="font-size:21px;font-weight:800;margin-top:4px">${esc(t[3])}</h3>`}</div></button>`).join('');
+  ].map((t,i)=>`<button class="card tile" style="--c:${t[0]}" onclick="openD(${i})"><div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="tg" style="color:${t[0]};border-color:${bc(t[0])}">${t[1]}</span>${t[5]}</div><div><div class="mu sm" style="margin-top:14px">${t[2]}</div>${t[4]||`<h3 style="font-size:20px;font-weight:800;margin-top:4px">${esc(t[3])}</h3>`}</div></button>`).join('');
 }
 
 /* drawer */
@@ -492,13 +651,24 @@ function openD(i){dIdx=i;drawD();$('back').classList.add('on');document.body.sty
 function closeD(){$('back').classList.remove('on');document.body.style.overflow=''}
 function navD(x){dIdx=(dIdx+x+4)%4;drawD()}
 function drawD(){
-  const d=cache,tg=$('dTag'),cfg=[['var(--co)','Your work, sorted',`${d.pA}% of your work could automate`,'Skill by skill'],['var(--gold)','By 2028',d.h2.t,'Your job in 2 years: Task Compression & Copilot Shift'],['var(--em)','By 2031',d.h5.t,'Your job in 5 years: Role Redesign & Accountability'],['var(--sky)','Action plan','Your 3 high-impact moves','Tap a move to commit to it']][dIdx];
+  const d=cache,tg=$('dTag'),cfg=[
+    ['var(--co)','Your work, sorted',`${d.pA}% of your work could automate`,'Deterministic task & skill breakdown'],
+    ['var(--gold)','2028 · 2-Year Horizon',d.h2.t,'Evolved role: '+d.h2.e],
+    ['var(--em)','2031 · 5-Year Horizon',d.h5.t,'Evolved role: '+d.h5.e],
+    ['var(--sky)','Action plan','Your 3 high-impact moves','Tap a move to commit to it']
+  ][dIdx];
   tg.textContent=cfg[1];tg.style.color=cfg[0];tg.style.borderColor=bc(cfg[0]);$('dTitle').textContent=cfg[2];$('dSub').textContent=cfg[3];
   $('dots').innerHTML=[0,1,2,3].map(i=>`<button class="${i===dIdx?'on':''}" aria-label="Tile ${i+1}" onclick="openD(${i})"></button>`).join('');
   const col={e:'var(--em)',r:'var(--co)',g:'var(--gold)'};
-  $('dBody').innerHTML=dIdx===0?d.sk.map(s=>`<div class="sub row"><div><b style="font-size:14px">${esc(s.name)}</b><div class="mu sm">${s.n}</div></div><span class="tg" style="color:${col[s.c]};border-color:${bc(col[s.c])};flex:none">${s.lv}</span></div>`).join(''):
-   dIdx<3?ftCard(dIdx===1?d.h2:d.h5,cfg[0])+(dIdx===1?d.h2:d.h5).b.map((b,i)=>`<div class="sub row" style="justify-content:flex-start;animation:pop .35s ${i*.1}s both"><b style="color:${cfg[0]}">${i+1}</b><span style="font-size:14px">${esc(b)}</span></div>`).join(''):
-   d.acts.map((a,i)=>{const c=committed.has(i);return`<div class="sub row act ${c?'c':''}" onclick="commit(${i})"><div><b style="font-size:14px">${c?'✓ ':''}${esc(a.t)}</b><div class="mu sm">${esc(a.s)}</div></div><span class="tg" style="flex:none;color:${c?'var(--em)':'var(--mu)'};border-color:var(--line)">${c?'Committed':a.g}</span></div>`}).join('');
+  if(dIdx===0){
+    $('dBody').innerHTML=d.sk.map(s=>`<div class="sub row"><div><b style="font-size:14px">${esc(s.name)}</b><div class="mu sm">${esc(s.n)}</div></div><span class="tg" style="color:${col[s.c]};border-color:${bc(col[s.c])};flex:none">${esc(s.lv)}</span></div>`).join('');
+  }else if(dIdx<3){
+    const h=dIdx===1?d.h2:d.h5;
+    const ftCard=`<div class="ft"><div><div class="fl">From (Today)</div><div class="fv">${esc(h.from)}</div></div><div class="ar">→</div><div><div class="fl" style="color:${cfg[0]}">To (${dIdx===1?'2028':'2031'})</div><div class="fv">${esc(h.to)}</div></div></div>`;
+    $('dBody').innerHTML=ftCard+(h.b||[]).map((b,i)=>`<div class="sub row" style="justify-content:flex-start;animation:pop .35s ${i*.1}s both"><b style="color:${cfg[0]}">${i+1}</b><span style="font-size:14px">${esc(b)}</span></div>`).join('');
+  }else{
+    $('dBody').innerHTML=(d.acts||[]).map((a,i)=>{const c=committed.has(i);return`<div class="sub row act ${c?'c':''}" onclick="commit(${i})"><div><b style="font-size:14px">${c?'✓ ':''}${esc(a.t)}</b><div class="mu sm">${esc(a.s)}</div></div><span class="tg" style="flex:none;color:${c?'var(--em)':'var(--mu)'};border-color:var(--line)">${c?'Committed':esc(a.g)}</span></div>`}).join('');
+  }
 }
 function commit(i){committed.has(i)?committed.delete(i):committed.add(i);drawD();drawTiles();if(committed.size===3){confetti();say('say4',"Three for three. That's a plan, not a wish. Go build it.");$('rbot').dataset.m='wow'}}
 function confetti(){const c=['#e5b869','#34d399','#f87171','var(--sky)'];for(let i=0;i<60;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}vw;background:${c[i%4]};animation-delay:${Math.random()*.6}s;animation-duration:${1.6+Math.random()*1.4}s;border-radius:${i%3?'2px':'50%'}`;document.body.appendChild(e);setTimeout(()=>e.remove(),3500)}}
@@ -507,43 +677,44 @@ addEventListener('keydown',e=>{if(!$('back').classList.contains('on'))return;if(
 const TH=[['obsidian','#0a0a0c'],['midnight','#0f1b36'],['paper','#f3f4f7']];
 function theme(t){document.documentElement.dataset.t=t;try{localStorage.setItem('rp-t',t)}catch(e){}$('sw').innerHTML=TH.map(x=>`<button class="${x[0]===t?'on':''}" title="${x[0]}" aria-label="${x[0]} theme" style="background:${x[1]}" onclick="theme('${x[0]}')"></button>`).join('')}
 let t0='obsidian';try{t0=localStorage.getItem('rp-t')||t0}catch(e){}theme(t0);
-/* Maya reactions */
 function react(s){if(s._b)return;const base=s.dataset.m,o=['wow','happy','love','think','sad'].filter(m=>m!==base),m=o[Math.floor(Math.random()*o.length)];s._b=1;s.dataset.m=m;if(m==='wow'||m==='love'){s.classList.add('spin');setTimeout(()=>s.classList.remove('spin'),850)}setTimeout(()=>{if(s.dataset.m===m)s.dataset.m=base;s._b=0},2200)}
 document.addEventListener('click',e=>{const s=e.target.closest('.botslot');if(s)react(s)});
 setInterval(()=>{if(cur===3||document.hidden)return;const s=document.querySelector('.scr.on .botslot');s&&react(s)},9000);
 addEventListener('pointermove',e=>document.querySelectorAll('.botslot').forEach(s=>{const r=s.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),k=Math.hypot(dx,dy)||1;s.style.setProperty('--ex',Math.max(-5,Math.min(5,dx/k*5))+'px');s.style.setProperty('--ey',Math.max(-3,Math.min(3,dy/k*3))+'px')}));
-/* download */
-function pdf(){
- const{jsPDF}=window.jspdf,doc=new jsPDF({unit:'pt',format:'a4'}),M=44,W=507,c=cache;let y=0;
- const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
- const need=h=>{if(y+h>800){doc.addPage();y=M}};
- const T=(t,sz,col,bold,gap)=>{doc.setFont('helvetica',bold?'bold':'normal').setFontSize(sz).setTextColor(...rgb(col||'#1a1a1f'));const L=doc.splitTextToSize(String(t),W);need(L.length*sz*1.25);doc.text(L,M,y+sz);y+=L.length*sz*1.25+(gap??6)};
- doc.setFillColor(10,10,12);doc.rect(0,0,595,120,'F');
- doc.setTextColor(229,184,105).setFont('helvetica','bold').setFontSize(10).text('PROJECT REPLACE  |  CAREER IMPACT REPORT',M,40);
- doc.setTextColor(255,255,255).setFontSize(24).text(c.role,M,74);
- doc.setTextColor(160,160,170).setFont('helvetica','normal').setFontSize(11).text(c.ind+'  |  '+new Date().toLocaleDateString(),M,96);
- y=148;T('Future-proof score: '+c.sc+' / 100  ('+c.tier+')',16,'#1a1a1f',1,8);T(c.verdict,11,'#444',0,14);
- let x=M;[[c.pA,'#f87171'],[c.pG,'#e5b869'],[c.pH,'#34d399']].forEach(([p,col])=>{const w=W*p/100;doc.setFillColor(...rgb(col));doc.rect(x,y,w-2,12,'F');x+=w});y+=30;
- T(c.pA+'% automates   |   '+c.pG+'% AI speeds up   |   '+c.pH+'% stays human',11,'#1a1a1f',1,20);
- const H=t=>{need(70);y+=6;T(t,14,'#b7791f',1,8)};
- H('Your work, sorted');c.sk.forEach(k=>{T(k.name+'  -  '+k.lv,11,'#1a1a1f',1,1);T(k.n,10,'#666',0,8)});
- H('By 2028 (2 years): Task Compression & Copilot Shift');T('From: '+c.h2.f,11,'#1a1a1f',1,2);T('To: '+c.h2.to,11,'#1a1a1f',1,6);c.h2.b.forEach(b=>T('- '+b,11,'#333',0,4));
- H('By 2031 (5 years): Role Redesign & Accountability');T('From: '+c.h5.f,11,'#1a1a1f',1,2);T('To: '+c.h5.to,11,'#1a1a1f',1,6);c.h5.b.forEach(b=>T('- '+b,11,'#333',0,4));
- H('Your 3 moves');c.acts.forEach((a,i)=>{T((committed.has(i)?'[x] ':'[ ] ')+a.t+'  ('+a.g+')',11,'#1a1a1f',1,1);T(a.s,10,'#666',0,8)});
- y+=10;T('Generated by RePlace. Nothing you entered was stored. Scores are directional estimates, not predictions.',9,'#888');
- return doc.output('arraybuffer')}
-async function chkDl(){let d=null;try{d=window.claude&&await window.claude.use('downloads')}catch(e){}$('dlBtn').style.display=d&&window.jspdf?'':'none'}
-async function dl(){const b=$('dlBtn');b.disabled=true;b.textContent='Building your PDF...';
- try{const d=await window.claude.use('downloads');await d.save({filename:'RePlace-career-report.pdf',data:pdf()});b.textContent='Download again'}
- catch(e){b.textContent=e&&e.code==='declined'?'Download your report (PDF)':'Could not save. Try again'}
- b.disabled=false}
+
+/* universal browser PDF download */
+function dl(){
+  if(!window.jspdf||!cache)return;
+  const b=$('dlBtn');b.disabled=true;b.textContent='Building your PDF...';
+  try{
+    const{jsPDF}=window.jspdf,doc=new jsPDF({unit:'pt',format:'a4'}),M=44,W=507,c=cache;let y=0;
+    const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+    const need=h=>{if(y+h>800){doc.addPage();y=M}};
+    const T=(t,sz,col,bold,gap)=>{doc.setFont('helvetica',bold?'bold':'normal').setFontSize(sz).setTextColor(...rgb(col||'#1a1a1f'));const L=doc.splitTextToSize(String(t),W);need(L.length*sz*1.25);doc.text(L,M,y+sz);y+=L.length*sz*1.25+(gap??6)};
+    doc.setFillColor(10,10,12);doc.rect(0,0,595,120,'F');
+    doc.setTextColor(229,184,105).setFont('helvetica','bold').setFontSize(10).text('PROJECT REPLACE  |  CAREER RESILIENCE REPORT',M,40);
+    doc.setTextColor(255,255,255).setFontSize(24).text(String(c.role||''),M,74);
+    doc.setTextColor(160,160,170).setFont('helvetica','normal').setFontSize(11).text((c.ind||'')+'  |  '+new Date().toLocaleDateString(),M,96);
+    y=148;T('Future-proof score: '+c.sc+' / 100  ('+c.tier+')',16,'#1a1a1f',1,8);T(c.verdict,11,'#444',0,14);
+    let x=M;[[c.pA,'#f87171'],[c.pG,'#e5b869'],[c.pH,'#34d399']].forEach(([p,col])=>{const w=W*p/100;doc.setFillColor(...rgb(col));doc.rect(x,y,Math.max(0,w-2),12,'F');x+=w});y+=30;
+    T(c.pA+'% automates   |   '+c.pG+'% AI speeds up   |   '+c.pH+'% stays human',11,'#1a1a1f',1,20);
+    const H=t=>{need(70);y+=6;T(t,14,'#b7791f',1,8)};
+    H('Your work, sorted');c.sk.forEach(k=>{T(k.name+'  -  '+k.lv,11,'#1a1a1f',1,1);T(k.n,10,'#666',0,8)});
+    H('By 2028 (2 Years): '+c.h2.t+' ('+c.h2.e+')');T('Shift: '+c.h2.from+' -> '+c.h2.to,10,'#1f6fa8',1,6);(c.h2.b||[]).forEach(x=>T('- '+x,11,'#333',0,4));
+    H('By 2031 (5 Years): '+c.h5.t+' ('+c.h5.e+')');T('Shift: '+c.h5.from+' -> '+c.h5.to,10,'#0f9d6b',1,6);(c.h5.b||[]).forEach(x=>T('- '+x,11,'#333',0,4));
+    H('Your 3 high-impact moves');(c.acts||[]).forEach((a,i)=>{T((committed.has(i)?'[x] ':'[ ] ')+a.t+'  ('+a.g+')',11,'#1a1a1f',1,1);T(a.s,10,'#666',0,8)});
+    y+=10;T('Generated by Project RePlace. Nothing you entered was stored. Scores are deterministic estimates, not predictions.',9,'#888');
+    doc.save('RePlace-career-report.pdf');
+    b.textContent='Download again';
+  }catch(e){b.textContent='Could not save PDF. Try again'}
+  b.disabled=false;
+}
+
 const stat=x=>{const[nm,u]=SRC[x.s];return`<div class="stat"><div class="dsp sn" data-n="${x.n}" data-p="${x.pre||''}" data-s="${x.suf}">${x.pre||''}${x.n}${x.suf}</div><p>${x.h||x.t}</p><a href="${u}" target="_blank" rel="noopener">${x.sl||nm} ↗</a></div>`};
 function cnt(e){const n=+e.dataset.n,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1400);e.textContent=e.dataset.p+Math.round(n*(1-Math.pow(1-p,3)))+e.dataset.s;if(p<1)requestAnimationFrame(f)})(t0)}
 $('stats').innerHTML=[NEWS[0],NEWS[2]].map(stat).join('');
 function reality(){const f=NEWS[Math.floor(Math.random()*NEWS.length)],[nm,u]=SRC[f.s];$('reality').innerHTML=`<div class="stat" style="margin-top:14px;flex-direction:row;align-items:center;gap:16px"><div class="dsp sn" style="min-width:96px">${f.pre||''}${f.n}${f.suf}</div><div><p>${f.t}</p><a href="${u}" target="_blank" rel="noopener" style="border:0;padding:0">Reality check: ${nm} ↗</a></div></div>`}
-function aTab(i){$('aAbout').style.display=i?'none':'';$('aWhy').style.display=i?'':'none';$('tA').classList.toggle('on',!i);$('tW').classList.toggle('on',!!i)}
-function ftCard(h,c){return`<div class="ft" style="--c:${c}"><div><small>From</small><b>${esc(h.f)}</b></div><div class="ar">→</div><div><small>To</small><b>${esc(h.to)}</b></div></div><div class="mu sm" style="margin:8px 2px 0">New job title: ${esc(h.e)}</div>`}
-function openA(r){$('about').classList.add('on');document.body.style.overflow='hidden';aTab(r===2?1:0);if(r===1)$('aCon').scrollIntoView({block:'center'})}
+function openA(sec){$('about').classList.add('on');document.body.style.overflow='hidden';if(sec==='con')$('aCon').scrollIntoView({block:'center'});if(sec==='cmp')$('aCmp').scrollIntoView({block:'start'})}
 function closeA(){$('about').classList.remove('on');document.body.style.overflow=''}
 addEventListener('keydown',e=>{if(e.key==='Escape')closeA()});
 go(1);
