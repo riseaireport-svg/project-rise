@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "methodology": "O*NET Task Taxonomy + Eloundou et al. AI Exposure + WEF Skills",
+  "accountabilityBoost": {
+    "budgetSignOff": 8,
+    "legalOrClientLiability": 10
+  },
+  "clamp": {
+    "minAutomatable": 10,
+    "maxAutomatable": 65,
+    "minHuman": 15,
+    "maxHuman": 70,
+    "minScore": 30,
+    "maxScore": 95
+  },
+  "buckets": {
+    "humanAnchored": {
+      "label": "Stays human",
+      "code": "e",
+      "note": "High judgment, trust, or accountability—AI cannot own the final sign-off.",
+      "keywords": [
+        "negotiate", "negotiation", "stakeholder", "alignment", "leadership", "board",
+        "executive", "interview", "strategy", "strategic", "governance", "trust",
+        "ethics", "sign-off", "approval", "architect", "architecture", "incident",
+        "triage", "crisis", "security", "present", "pitch", "client relationship",
+        "mentoring", "coaching", "hiring", "compliance", "audit", "legal",
+        "regulatory", "budget ownership", "p&l ownership", "contract", "partnership",
+        "clinical", "patient", "counseling", "conflict resolution", "trade-off",
+        "risk management", "policy", "vendor management", "account management"
+      ]
+    },
+    "automatable": {
+      "label": "Automates",
+      "code": "r",
+      "note": "Structured, repeatable work that current AI tools already automate well.",
+      "keywords": [
+        "data entry", "excel", "spreadsheet", "sql", "reconcile", "reconciliation",
+        "invoice", "invoicing", "billing", "scheduling", "calendar", "transcription",
+        "formatting", "template", "boilerplate", "crud", "unit test", "qa testing",
+        "manual testing", "ticket", "triage tickets", "faq", "basic support",
+        "consolidate", "monthly report", "weekly report", "status report",
+        "release notes", "documentation", "copywriting", "drafting", "translation",
+        "proofreading", "scraping", "extraction", "data cleaning", "tagging",
+        "categorizing", "bookkeeping", "payroll processing", "screening resumes",
+        "cold email", "social media posting", "seo meta"
+      ]
+    },
+    "augmented": {
+      "label": "AI speeds up",
+      "code": "g",
+      "note": "AI copilots multiply output 3x–5x, shifting your job from drafting to reviewing.",
+      "keywords": [
+        "forecast", "modeling", "scenario", "analysis", "analytics", "dashboard",
+        "kpi", "cohort", "a/b test", "experiment", "roadmap", "prd", "user story",
+        "wireframe", "prototype", "design", "ui", "ux", "research", "campaign",
+        "content strategy", "pricing", "debugging", "optimization", "pipeline",
+        "integration", "api", "cloud", "devops", "monitoring", "training",
+        "onboarding", "planning", "coordination", "operations", "supply chain",
+        "procurement", "market research", "competitive analysis", "proposal"
+      ]
+    }
+  }
+}
