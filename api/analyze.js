@@ -1,7 +1,12 @@
 const fs = require('fs');
 const path = require('path');
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const MODELS = Array.from(new Set([
+  process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+  'gemini-3.8-flash',
+  'gemini-3.1-flash-lite',
+  'gemini-4-hydrogen'
+]));
 
 function cleanJson(text) {
   return JSON.parse(
@@ -67,6 +72,59 @@ function scoreProfile(profile, rubric) {
   return { sc, pA, pG, pH, sk, tk };
 }
 
+async function callGeminiWithFallback(apiKey, systemPrompt, userText) {
+  let lastError = 'All AI models are currently busy. Please try again in a moment.';
+
+  for (const model of MODELS) {
+    const apiUrl = [
+      'https:',
+      '',
+      'generativelanguage.googleapis.com',
+      'v1beta',
+      'models',
+      model + ':generateContent'
+    ].join('/');
+
+    try {
+      const response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: 'user', parts: [{ text: userText }] }],
+          generationConfig: {
+            responseMimeType: 'application/json'
+          }
+        })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (raw) {
+          return { parsed: cleanJson(raw), modelUsed: model };
+        }
+        lastError = 'Empty response from ' + model;
+        continue;
+      }
+
+      lastError = data?.error?.message || ('API error ' + response.status + ' on ' + model);
+
+      if (response.status === 401 || response.status === 403) {
+        break;
+      }
+    } catch (err) {
+      lastError = err.message;
+    }
+  }
+
+  throw new Error(lastError);
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -94,7 +152,7 @@ module.exports = async function handler(req, res) {
     // Step 1: Deterministic backend math (never hallucinated)
     const scores = scoreProfile(profile, rubric);
 
-    // Step 2: Pass 2 copywriting synthesis via Gemini Flash-Lite
+    // Step 2: Pass 2 synthesis with automatic model fallback
     const userPayload = {
       role: profile.role,
       industry: profile.ind || 'General',
@@ -109,38 +167,11 @@ module.exports = async function handler(req, res) {
       classifiedTasks: scores.tk.map((t) => t.name + ' -> ' + t.lv)
     };
 
-    const apiUrl = [
-      'https:',
-      '',
-      'generativelanguage.googleapis.com',
-      'v1beta',
-      'models',
-      MODEL + ':generateContent'
-    ].join('/');
-
-    const response = await fetch(apiUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey
-      },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        contents: [{ role: 'user', parts: [{ text: JSON.stringify(userPayload) }] }],
-        generationConfig: {
-          temperature: 0.35,
-          responseMimeType: 'application/json'
-        }
-      })
-    });
-
-    const data = await response.json();
-    if (!response.ok) {
-      return res.status(502).json({ error: data?.error?.message || 'Gemini API error' });
-    }
-
-    const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    const narrative = cleanJson(raw);
+    const { parsed: narrative, modelUsed } = await callGeminiWithFallback(
+      apiKey,
+      systemPrompt,
+      JSON.stringify(userPayload)
+    );
 
     return res.status(200).json({
       role: profile.role,
@@ -154,9 +185,10 @@ module.exports = async function handler(req, res) {
       verdict: narrative.verdict,
       h2: narrative.h2,
       h5: narrative.h5,
-      acts: narrative.acts
+      acts: narrative.acts,
+      modelUsed
     });
   } catch (err) {
-    return res.status(500).json({ error: 'Could not generate report: ' + err.message });
+    return res.status(502).json({ error: 'Could not generate report: ' + err.message });
   }
 };
