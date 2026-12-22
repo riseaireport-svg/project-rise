@@ -36,7 +36,14 @@ module.exports = async function handler(req, res) {
       'utf8'
     );
 
-    const apiUrl = '[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)' + MODEL + ':generateContent';
+    const apiUrl = [
+      'https:',
+      '',
+      'generativelanguage.googleapis.com',
+      'v1beta',
+      'models',
+      MODEL + ':generateContent'
+    ].join('/');
 
     const response = await fetch(apiUrl, {
       method: 'POST',
